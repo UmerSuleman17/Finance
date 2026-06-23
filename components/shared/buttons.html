@@ -1,0 +1,32 @@
+<!-- Button Component Template -->
+<button type="{{type}}" class="btn btn-{{variant}} {{sizeClass}} {{extraClass}}">
+    {{#if icon}}
+    <i class="{{icon}}"></i>
+    {{/if}}
+    {{text}}
+</button>
+
+<!-- Button Group -->
+<div class="btn-group">
+    <button type="button" class="btn btn-{{variant}}">Left</button>
+    <button type="button" class="btn btn-{{variant}}">Middle</button>
+    <button type="button" class="btn btn-{{variant}}">Right</button>
+</div>
+
+<!-- Icon Button -->
+<button type="button" class="btn-icon {{sizeClass}}" title="{{title}}">
+    <i class="{{icon}}"></i>
+</button>
+
+<!-- Dropdown Button -->
+<div class="dropdown">
+    <button class="btn btn-{{variant}} dropdown-toggle" type="button" id="{{id}}" data-toggle="dropdown">
+        {{text}}
+        <i class="fas fa-chevron-down"></i>
+    </button>
+    <div class="dropdown-menu">
+        {{#each items}}
+        <a class="dropdown-item" href="{{link}}">{{text}}</a>
+        {{/each}}
+    </div>
+</div>

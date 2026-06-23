@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard - Goals</title>
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style/goals.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div id="sidebar-container">
+            <div class="sidebar">
+                <!-- Sidebar Header -->
+                <div class="sidebar-header">
+                    <a href="index.html" class="sidebar-logo">
+                        <div class="sidebar-logo-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>FinanceDash</span>
+                    </a>
+                </div>
+
+                <!-- Sidebar Navigation -->
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-menu-item">
+                            <a href="index.html" class="sidebar-menu-link">
+                                <i class="fas fa-home sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="transaction.html" class="sidebar-menu-link">
+                                <i class="fas fa-exchange-alt sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Transactions</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="budget.html" class="sidebar-menu-link">
+                                <i class="fas fa-wallet sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Budget</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="categories.html" class="sidebar-menu-link">
+                                <i class="fas fa-tags sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Categories</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="goals.html" class="sidebar-menu-link active">
+                                <i class="fas fa-bullseye sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Goals</span>
+                                <span class="sidebar-menu-badge">3</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="reports.html" class="sidebar-menu-link">
+                                <i class="fas fa-chart-bar sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Reports</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="settings.html" class="sidebar-menu-link">
+                                <i class="fas fa-cog sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Sidebar Footer -->
+                <div class="sidebar-footer">
+                    <div class="sidebar-user">
+                        <div class="sidebar-user-avatar">JD</div>
+                        <div class="sidebar-user-info">
+                            <div class="sidebar-user-name">John Doe</div>
+                            <div class="sidebar-user-role">Premium User</div>
+                        </div>
+                        <button class="sidebar-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Topbar -->
+        <div id="topbar-container">
+            <div class="topbar">
+                <!-- Left Section -->
+                <div class="topbar-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <div class="topbar-search">
+                        <i class="fas fa-search topbar-search-icon"></i>
+                        <input type="text" class="topbar-search-input" placeholder="Search goals...">
+                    </div>
+                </div>
+
+                <!-- Right Section -->
+                <div class="topbar-right">
+                    <!-- Quick Action Buttons -->
+                    <button class="topbar-icon-button" onclick="createGoal()" title="Create Goal">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    
+                    <button class="topbar-icon-button" onclick="exportGoals()" title="Export Goals">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    
+                    <!-- Notifications -->
+                    <button class="topbar-icon-button" onclick="toggleNotifications()" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="topbar-icon-badge">3</span>
+                    </button>
+                    
+                    <!-- User Menu -->
+                    <div class="topbar-user" onclick="toggleUserMenu()">
+                        <div class="topbar-user-avatar">JD</div>
+                        <div class="topbar-user-info">
+                            <div class="topbar-user-name">John Doe</div>
+                            <div class="topbar-user-role">Premium User</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- User Menu Dropdown -->
+        <div id="user-menu-container">
+            <div class="user-menu-header">
+                <h4>Account Settings</h4>
+            </div>
+            <div class="user-menu-items">
+                <a href="profile.html" class="user-menu-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="settings.html" class="user-menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="help.html" class="user-menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Support</span>
+                </a>
+                <div class="user-menu-divider"></div>
+                <button class="user-menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <main class="content-area page-load">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Financial Goals & Targets</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="exportGoals()">
+                            <i class="fas fa-download"></i> Export Goals
+                        </button>
+                        <button class="btn btn-primary" onclick="createGoal()">
+                            <i class="fas fa-plus"></i> Create Goal
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Goals Overview -->
+                <div class="goals-overview">
+                    <div class="overview-card success">
+                        <div class="overview-card-header">
+                            <h3 class="overview-card-title">Goals Achieved</h3>
+                            <div class="overview-card-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                        </div>
+                        <div class="overview-card-value">3 Goals</div>
+                        <p class="overview-card-subtext">Successfully completed</p>
+                    </div>
+                    
+                    <div class="overview-card warning">
+                        <div class="overview-card-header">
+                            <h3 class="overview-card-title">In Progress</h3>
+                            <div class="overview-card-icon">
+                                <i class="fas fa-spinner"></i>
+                            </div>
+                        </div>
+                        <div class="overview-card-value">5 Goals</div>
+                        <p class="overview-card-subtext">Active goals</p>
+                    </div>
+                    
+                    <div class="overview-card danger">
+                        <div class="overview-card-header">
+                            <h3 class="overview-card-title">At Risk</h3>
+                            <div class="overview-card-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                        </div>
+                        <div class="overview-card-value">2 Goals</div>
+                        <p class="overview-card-subtext">Behind schedule</p>
+                    </div>
+                </div>
+                
+                <!-- Goals Management -->
+                <div class="goals-management">
+                    <div class="section-header">
+                        <h2>Manage Your Goals</h2>
+                        <div>
+                            <button class="btn btn-outline btn-sm" onclick="showAllGoals()">
+                                <i class="fas fa-eye"></i> Show All
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tabs -->
+                    <div class="goals-tabs">
+                        <button class="tab-button active" onclick="switchTab('all')">
+                            All Goals
+                        </button>
+                        <button class="tab-button" onclick="switchTab('savings')">
+                            Savings
+                        </button>
+                        <button class="tab-button" onclick="switchTab('investment')">
+                            Investments
+                        </button>
+                        <button class="tab-button" onclick="switchTab('debt')">
+                            Debt Management
+                        </button>
+                        <button class="tab-button" onclick="switchTab('completed')">
+                            <i class="fas fa-check"></i> Completed
+                        </button>
+                    </div>
+                    
+                    <!-- Goals Grid -->
+                    <div class="goals-grid" id="goalsGrid">
+                        <!-- Goals will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Milestones Section -->
+                <div class="milestones-section">
+                    <div class="section-header">
+                        <h2>Upcoming Milestones</h2>
+                        <button class="btn btn-secondary btn-sm" onclick="refreshMilestones()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    
+                    <div class="milestones-list" id="milestonesList">
+                        <!-- Milestones will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <div class="section-header">
+                        <h2>Goal Management Tools</h2>
+                    </div>
+                    
+                    <div class="actions-grid">
+                        <a href="#" class="action-button" onclick="createGoalPlan(event)">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <span>Create Goal Plan</span>
+                        </a>
+                        
+                        <a href="#" class="action-button" onclick="trackProgress(event)">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Track Progress</span>
+                        </a>
+                        
+                        <a href="#" class="action-button" onclick="setReminders(event)">
+                            <i class="fas fa-bell"></i>
+                            <span>Set Reminders</span>
+                        </a>
+                        
+                        <a href="#" class="action-button" onclick="viewAnalytics(event)">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>View Analytics</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>FinanceDash</span>
+                    </div>
+                    <p class="footer-description">
+                        Set, track, and achieve your financial goals. Plan for the future and monitor your progress with our goal management tools.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="transactions.html">Transactions</a></li>
+                        <li><a href="budget.html">Budget Planning</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="goals.html">Goals & Targets</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Goal Types</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="switchTab('savings')">Savings Goals</a></li>
+                        <li><a href="#" onclick="switchTab('investment')">Investment Goals</a></li>
+                        <li><a href="#" onclick="switchTab('debt')">Debt Management</a></li>
+                        <li><a href="#" onclick="switchTab('completed')">Completed Goals</a></li>
+                        <li><a href="#" onclick="createGoal()">Create New Goal</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="tutorials.html">Goal Setting Guide</a></li>
+                        <li><a href="blog.html">Financial Planning Blog</a></li>
+                        <li><a href="calculator.html">Goal Calculator</a></li>
+                        <li><a href="templates.html">Goal Templates</a></li>
+                        <li><a href="community.html">Success Stories</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 FinanceDash. All rights reserved. | Version 2.1.0 | Achieve your financial dreams, one goal at a time</p>
+            </div>
+        </footer>
+        
+        <!-- Create Goal Modal -->
+        <div class="modal-overlay" id="createGoalModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Create New Financial Goal</h3>
+                    <button class="modal-close" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="goalForm">
+                        <div class="form-group">
+                            <label class="form-label">Goal Name</label>
+                            <input type="text" class="form-control" id="goalName" placeholder="Enter goal name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Goal Type</label>
+                            <select class="form-control form-select" id="goalType" required>
+                                <option value="">Select type</option>
+                                <option value="savings">Savings Goal</option>
+                                <option value="investment">Investment Goal</option>
+                                <option value="debt">Debt Management</option>
+                                <option value="other">Other Financial Goal</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="goalDescription" rows="3" placeholder="Describe your goal"></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Target Amount ($)</label>
+                                <input type="number" class="form-control" id="targetAmount" min="0" step="0.01" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Current Amount ($)</label>
+                                <input type="number" class="form-control" id="currentAmount" min="0" step="0.01" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="startDate" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Target Date</label>
+                                <input type="date" class="form-control" id="targetDate" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Priority Level</label>
+                            <div class="priority-buttons">
+                                <button type="button" class="priority-button priority-high" onclick="selectPriority('high', this)">
+                                    <div class="priority-dot"></div>
+                                    <span>High</span>
+                                </button>
+                                <button type="button" class="priority-button priority-medium active" onclick="selectPriority('medium', this)">
+                                    <div class="priority-dot"></div>
+                                    <span>Medium</span>
+                                </button>
+                                <button type="button" class="priority-button priority-low" onclick="selectPriority('low', this)">
+                                    <div class="priority-dot"></div>
+                                    <span>Low</span>
+                                </button>
+                            </div>
+                            <input type="hidden" id="goalPriority" value="medium">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Monthly Contribution ($)</label>
+                            <input type="number" class="form-control" id="monthlyContribution" min="0" step="0.01" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="saveGoal()">Create Goal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+        });
+
+        // Global variables
+        let goals = [];
+        let milestones = [];
+        let currentTab = 'all';
+        let selectedPriority = 'medium';
+
+        // Initialize page
+        function initializePage() {
+            // Load goals data
+            loadGoals();
+            
+            // Load milestones data
+            loadMilestones();
+            
+            // Setup navigation
+            setupNavigation();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Initialize modal
+            initializeModal();
+            
+            // Update current date in topbar
+            updateCurrentDate();
+            
+            // Check for goal deadlines
+            checkGoalDeadlines();
+            
+            // Render initial view
+            renderGoals();
+            renderMilestones();
+        }
+
+        // Mock goals data
+        function loadGoals() {
+            goals = [
+                {
+                    id: 1,
+                    name: "Emergency Fund",
+                    type: "savings",
+                    description: "Build 6-month emergency fund for unexpected expenses",
+                    targetAmount: 15000,
+                    currentAmount: 10500,
+                    startDate: "2023-01-15",
+                    targetDate: "2023-12-31",
+                    priority: "high",
+                    monthlyContribution: 750,
+                    progress: 70,
+                    status: "active",
+                    isCompleted: false,
+                    createdAt: "2023-01-15"
+                },
+                {
+                    id: 2,
+                    name: "Down Payment for House",
+                    type: "savings",
+                    description: "Save for 20% down payment on a $300,000 house",
+                    targetAmount: 60000,
+                    currentAmount: 18000,
+                    startDate: "2022-06-01",
+                    targetDate: "2025-06-01",
+                    priority: "high",
+                    monthlyContribution: 1000,
+                    progress: 30,
+                    status: "active",
+                    isCompleted: false,
+                    createdAt: "2022-06-01"
+                },
+                {
+                    id: 3,
+                    name: "Retirement Investment",
+                    type: "investment",
+                    description: "Max out Roth IRA contributions for the year",
+                    targetAmount: 6500,
+                    currentAmount: 3250,
+                    startDate: "2023-01-01",
+                    targetDate: "2023-12-31",
+                    priority: "medium",
+                    monthlyContribution: 542,
+                    progress: 50,
+                    status: "active",
+                    isCompleted: false,
+                    createdAt: "2023-01-01"
+                },
+                {
+                    id: 4,
+                    name: "Pay Off Credit Card Debt",
+                    type: "debt",
+                    description: "Eliminate all high-interest credit card debt",
+                    targetAmount: 8000,
+                    currentAmount: 3200,
+                    startDate: "2023-03-01",
+                    targetDate: "2024-03-01",
+                    priority: "high",
+                    monthlyContribution: 400,
+                    progress: 40,
+                    status: "active",
+                    isCompleted: false,
+                    createdAt: "2023-03-01"
+                },
+                {
+                    id: 5,
+                    name: "Europe Vacation",
+                    type: "savings",
+                    description: "Save for 2-week trip to Europe",
+                    targetAmount: 5000,
+                    currentAmount: 2500,
+                    startDate: "2023-02-01",
+                    targetDate: "2024-05-01",
+                    priority: "medium",
+                    monthlyContribution: 167,
+                    progress: 50,
+                    status: "active",
+                    isCompleted: false,
+                    createdAt: "2023-02-01"
+                },
+                {
+                    id: 6,
+                    name: "New Car Fund",
+                    type: "savings",
+                    description: "Save for down payment on a new car",
+                    targetAmount: 10000,
+                    currentAmount: 7500,
+                    startDate: "2022-09-01",
+                    targetDate: "2023-12-01",
+                    priority: "medium",
+                    monthlyContribution: 500,
+                    progress: 75,
+                    status: "active",
+                    isCompleted: false,
+                    createdAt: "2022-09-01"
+                },
+                {
+                    id: 7,
+                    name: "Student Loan Payoff",
+                    type: "debt",
+                    description: "Pay off remaining student loan balance",
+                    targetAmount: 15000,
+                    currentAmount: 13500,
+                    startDate: "2022-01-01",
+                    targetDate: "2024-06-01",
+                    priority: "high",
+                    monthlyContribution: 500,
+                    progress: 90,
+                    status: "active",
+                    isCompleted: false,
+                    createdAt: "2022-01-01"
+                },
+                {
+                    id: 8,
+                    name: "Investment Portfolio Growth",
+                    type: "investment",
+                    description: "Grow investment portfolio to $50,000",
+                    targetAmount: 50000,
+                    currentAmount: 42500,
+                    startDate: "2022-01-01",
+                    targetDate: "2024-12-31",
+                    priority: "low",
+                    monthlyContribution: 625,
+                    progress: 85,
+                    status: "active",
+                    isCompleted: false,
+                    createdAt: "2022-01-01"
+                },
+                {
+                    id: 9,
+                    name: "Wedding Savings",
+                    type: "savings",
+                    description: "Save for wedding ceremony and reception",
+                    targetAmount: 25000,
+                    currentAmount: 25000,
+                    startDate: "2022-01-01",
+                    targetDate: "2023-06-01",
+                    priority: "high",
+                    monthlyContribution: 1042,
+                    progress: 100,
+                    status: "completed",
+                    isCompleted: true,
+                    completedDate: "2023-06-01",
+                    createdAt: "2022-01-01"
+                },
+                {
+                    id: 10,
+                    name: "Home Renovation",
+                    type: "savings",
+                    description: "Kitchen and bathroom renovation project",
+                    targetAmount: 20000,
+                    currentAmount: 20000,
+                    startDate: "2022-07-01",
+                    targetDate: "2023-08-01",
+                    priority: "medium",
+                    monthlyContribution: 1538,
+                    progress: 100,
+                    status: "completed",
+                    isCompleted: true,
+                    completedDate: "2023-08-01",
+                    createdAt: "2022-07-01"
+                }
+            ];
+        }
+
+        // Mock milestones data
+        function loadMilestones() {
+            milestones = [
+                {
+                    id: 1,
+                    goalId: 1,
+                    title: "Reach $10,000 emergency fund",
+                    description: "First major milestone for emergency savings",
+                    targetDate: "2023-08-15",
+                    isCompleted: true,
+                    completedDate: "2023-08-10"
+                },
+                {
+                    id: 2,
+                    goalId: 2,
+                    title: "Save $25,000 for house down payment",
+                    description: "Reach halfway point for down payment goal",
+                    targetDate: "2023-12-01",
+                    isCompleted: false
+                },
+                {
+                    id: 3,
+                    goalId: 4,
+                    title: "Pay off 50% of credit card debt",
+                    description: "Reduce balance to $4,000",
+                    targetDate: "2023-09-01",
+                    isCompleted: true,
+                    completedDate: "2023-08-25"
+                },
+                {
+                    id: 4,
+                    goalId: 3,
+                    title: "Max out Q3 Roth IRA contribution",
+                    description: "Contribute $1,625 for third quarter",
+                    targetDate: "2023-09-30",
+                    isCompleted: false
+                },
+                {
+                    id: 5,
+                    goalId: 7,
+                    title: "Student loan under $5,000",
+                    description: "Reach final stretch of student loan payoff",
+                    targetDate: "2023-11-01",
+                    isCompleted: false
+                },
+                {
+                    id: 6,
+                    goalId: 5,
+                    title: "Book flights for Europe trip",
+                    description: "Research and book flight tickets",
+                    targetDate: "2023-12-01",
+                    isCompleted: false
+                }
+            ];
+        }
+
+        // Render goals based on current tab
+        function renderGoals() {
+            const grid = document.getElementById('goalsGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            
+            // Filter goals based on current tab
+            let filteredGoals = goals;
+            
+            switch(currentTab) {
+                case 'savings':
+                    filteredGoals = goals.filter(goal => goal.type === 'savings');
+                    break;
+                case 'investment':
+                    filteredGoals = goals.filter(goal => goal.type === 'investment');
+                    break;
+                case 'debt':
+                    filteredGoals = goals.filter(goal => goal.type === 'debt');
+                    break;
+                case 'completed':
+                    filteredGoals = goals.filter(goal => goal.isCompleted);
+                    break;
+                // 'all' shows all goals
+            }
+            
+            // Sort by priority (high first), then by progress (descending)
+            filteredGoals.sort((a, b) => {
+                const priorityOrder = { high: 1, medium: 2, low: 3 };
+                if (priorityOrder[a.priority] !== priorityOrder[b.priority]) {
+                    return priorityOrder[a.priority] - priorityOrder[b.priority];
+                }
+                return b.progress - a.progress;
+            });
+            
+            // Render each goal card
+            filteredGoals.forEach(goal => {
+                const card = document.createElement('div');
+                card.className = `goal-card priority-${goal.priority} ${goal.isCompleted ? 'completed' : ''}`;
+                
+                // Calculate days remaining
+                const today = new Date();
+                const targetDate = new Date(goal.targetDate);
+                const timeDiff = targetDate.getTime() - today.getTime();
+                const daysRemaining = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                
+                // Calculate monthly progress
+                const monthlyProgress = goal.monthlyContribution;
+                const remainingAmount = goal.targetAmount - goal.currentAmount;
+                const monthsNeeded = Math.ceil(remainingAmount / monthlyProgress);
+                
+                card.innerHTML = `
+                    <div class="goal-card-header">
+                        <div>
+                            <div class="goal-icon goal-${goal.type}">
+                                <i class="fas ${getGoalIcon(goal.type)}"></i>
+                            </div>
+                            <h3 class="goal-title">${goal.name}</h3>
+                        </div>
+                        <div class="goal-actions">
+                            ${goal.isCompleted ? '<span class="badge badge-success"><i class="fas fa-check"></i> Completed</span>' : ''}
+                            <button class="btn-icon btn-sm" onclick="editGoal(${goal.id})" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-sm" onclick="toggleGoalStatus(${goal.id})" title="${goal.isCompleted ? 'Mark as active' : 'Mark as completed'}">
+                                <i class="fas ${goal.isCompleted ? 'fa-redo' : 'fa-check'}"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <p class="goal-description">${goal.description}</p>
+                    
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <div class="progress-label">Progress</div>
+                            <div class="progress-percentage">${goal.progress}%</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill ${getProgressColor(goal.progress)}" style="width: ${goal.progress}%"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span>$${goal.currentAmount.toLocaleString()} saved</span>
+                            <span>Target: $${goal.targetAmount.toLocaleString()}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="goal-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Priority</div>
+                            <div class="detail-value">${goal.priority.charAt(0).toUpperCase() + goal.priority.slice(1)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Monthly</div>
+                            <div class="detail-value">$${monthlyProgress.toLocaleString()}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Days Left</div>
+                            <div class="detail-value ${daysRemaining < 30 ? 'text-danger' : daysRemaining < 90 ? 'text-warning' : 'text-success'}">
+                                ${daysRemaining > 0 ? daysRemaining : 'Overdue'}
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Status</div>
+                            <div class="detail-value ${goal.status === 'active' ? 'text-success' : 'text-muted'}">
+                                ${goal.isCompleted ? 'Completed' : goal.status.charAt(0).toUpperCase() + goal.status.slice(1)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+            
+            // Update overview cards
+            updateOverviewCards();
+        }
+
+        // Render milestones
+        function renderMilestones() {
+            const milestonesList = document.getElementById('milestonesList');
+            if (!milestonesList) return;
+            
+            milestonesList.innerHTML = '';
+            
+            // Sort milestones by date (ascending)
+            const sortedMilestones = [...milestones].sort((a, b) => new Date(a.targetDate) - new Date(b.targetDate));
+            
+            sortedMilestones.forEach(milestone => {
+                const goal = goals.find(g => g.id === milestone.goalId);
+                if (!goal) return;
+                
+                const item = document.createElement('div');
+                item.className = `milestone-item ${milestone.isCompleted ? 'completed' : ''}`;
+                
+                // Calculate days until milestone
+                const today = new Date();
+                const milestoneDate = new Date(milestone.targetDate);
+                const timeDiff = milestoneDate.getTime() - today.getTime();
+                const daysUntil = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                
+                item.innerHTML = `
+                    <div class="milestone-checkbox" onclick="toggleMilestone(${milestone.id})">
+                        ${milestone.isCompleted ? '<i class="fas fa-check"></i>' : ''}
+                    </div>
+                    <div class="milestone-content">
+                        <div class="milestone-title">${milestone.title}</div>
+                        <div class="milestone-description">${milestone.description}</div>
+                        <div class="milestone-description" style="font-size: var(--font-size-xs); color: var(--gray-500)">
+                            Goal: ${goal.name}
+                        </div>
+                    </div>
+                    <div class="milestone-date">
+                        ${milestone.isCompleted ? 
+                            `Completed ${formatDate(milestone.completedDate)}` : 
+                            `${daysUntil > 0 ? daysUntil + ' days' : 'Overdue'} • ${formatDate(milestone.targetDate)}`
+                        }
+                    </div>
+                `;
+                
+                milestonesList.appendChild(item);
+            });
+        }
+
+        // Get goal icon based on type
+        function getGoalIcon(type) {
+            switch(type) {
+                case 'savings': return 'fa-piggy-bank';
+                case 'investment': return 'fa-chart-line';
+                case 'debt': return 'fa-credit-card';
+                default: return 'fa-bullseye';
+            }
+        }
+
+        // Get progress color based on percentage
+        function getProgressColor(percentage) {
+            if (percentage >= 80) return 'success';
+            if (percentage >= 50) return 'warning';
+            return 'danger';
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            });
+        }
+
+        // Update overview cards
+        function updateOverviewCards() {
+            const completedGoals = goals.filter(goal => goal.isCompleted).length;
+            const activeGoals = goals.filter(goal => !goal.isCompleted).length;
+            const atRiskGoals = goals.filter(goal => {
+                if (goal.isCompleted) return false;
+                const today = new Date();
+                const targetDate = new Date(goal.targetDate);
+                const timeDiff = targetDate.getTime() - today.getTime();
+                const daysRemaining = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                return daysRemaining < 30 && goal.progress < 80;
+            }).length;
+            
+            // In a real app, you would update these values in the DOM
+            console.log(`Completed: ${completedGoals}, Active: ${activeGoals}, At Risk: ${atRiskGoals}`);
+        }
+
+        // Switch tab
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Update tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                if (button.textContent.includes(tab.charAt(0).toUpperCase() + tab.slice(1)) || 
+                    (tab === 'all' && button.textContent.includes('All Goals'))) {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+            
+            // Render goals for selected tab
+            renderGoals();
+        }
+
+        // Show all goals
+        function showAllGoals() {
+            switchTab('all');
+            showNotification('Showing all goals', 'info');
+        }
+
+        // Toggle goal status (completed/active)
+        function toggleGoalStatus(goalId) {
+            const goal = goals.find(g => g.id === goalId);
+            if (goal) {
+                goal.isCompleted = !goal.isCompleted;
+                goal.status = goal.isCompleted ? 'completed' : 'active';
+                
+                if (goal.isCompleted && !goal.completedDate) {
+                    goal.completedDate = new Date().toISOString().split('T')[0];
+                }
+                
+                renderGoals();
+                renderMilestones();
+                
+                showNotification(
+                    goal.isCompleted 
+                        ? `Goal "${goal.name}" marked as completed! 🎉` 
+                        : `Goal "${goal.name}" marked as active`,
+                    'success'
+                );
+            }
+        }
+
+        // Toggle milestone completion
+        function toggleMilestone(milestoneId) {
+            const milestone = milestones.find(m => m.id === milestoneId);
+            if (milestone) {
+                milestone.isCompleted = !milestone.isCompleted;
+                
+                if (milestone.isCompleted && !milestone.completedDate) {
+                    milestone.completedDate = new Date().toISOString().split('T')[0];
+                }
+                
+                renderMilestones();
+                
+                showNotification(
+                    milestone.isCompleted 
+                        ? `Milestone "${milestone.title}" completed!` 
+                        : `Milestone "${milestone.title}" marked as incomplete`,
+                    'info'
+                );
+            }
+        }
+
+        // Edit goal
+        function editGoal(goalId) {
+            const goal = goals.find(g => g.id === goalId);
+            if (goal) {
+                // In a real app, open edit modal with goal data
+                showNotification(`Editing "${goal.name}" goal`, 'info');
+            }
+        }
+
+        // Setup navigation
+        function setupNavigation() {
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const sidebar = document.querySelector('.sidebar');
+            
+            if (mobileMenuToggle && sidebar) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                if (window.innerWidth <= 992 && sidebar && sidebar.classList.contains('active')) {
+                    if (!sidebar.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+            
+            // User menu toggle
+            const userMenuContainer = document.getElementById('user-menu-container');
+            const topbarUser = document.querySelector('.topbar-user');
+            
+            if (topbarUser && userMenuContainer) {
+                topbarUser.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                    userMenuContainer.style.display = 
+                        userMenuContainer.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+            
+            // Close user menu when clicking outside
+            document.addEventListener('click', function() {
+                if (userMenuContainer) {
+                    userMenuContainer.style.display = 'none';
+                }
+            });
+            
+            // Close user menu when clicking inside
+            if (userMenuContainer) {
+                userMenuContainer.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                });
+            }
+            
+            // Theme toggle
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Search functionality
+            const searchInput = document.querySelector('.topbar-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    filterGoals(this.value);
+                });
+                
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performSearch(this.value);
+                    }
+                });
+            }
+            
+            // Window resize handling
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 992) {
+                    const sidebar = document.querySelector('.sidebar');
+                    if (sidebar) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+        }
+
+        // Filter goals
+        function filterGoals(searchTerm) {
+            const grid = document.getElementById('goalsGrid');
+            if (!grid) return;
+            
+            const cards = grid.querySelectorAll('.goal-card');
+            searchTerm = searchTerm.toLowerCase();
+            
+            cards.forEach(card => {
+                const goalName = card.querySelector('.goal-title').textContent.toLowerCase();
+                const goalDesc = card.querySelector('.goal-description').textContent.toLowerCase();
+                
+                if (goalName.includes(searchTerm) || goalDesc.includes(searchTerm) || searchTerm === '') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Perform search
+        function performSearch(query) {
+            if (query.trim()) {
+                showNotification(`Searching for: ${query}`, 'info');
+            }
+        }
+
+        // Update current date
+        function updateCurrentDate() {
+            const dateElement = document.querySelector('.topbar-user-info');
+            if (dateElement) {
+                const now = new Date();
+                const options = { 
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                };
+                const dateStr = now.toLocaleDateString('en-US', options);
+                
+                // Find or create date element
+                let dateDisplay = dateElement.querySelector('.current-date');
+                if (!dateDisplay) {
+                    dateDisplay = document.createElement('div');
+                    dateDisplay.className = 'current-date';
+                    dateDisplay.style.fontSize = 'var(--font-size-xs)';
+                    dateDisplay.style.color = 'var(--gray-500)';
+                    dateElement.appendChild(dateDisplay);
+                }
+                dateDisplay.textContent = dateStr;
+            }
+        }
+
+        // Check for goal deadlines
+        function checkGoalDeadlines() {
+            setTimeout(() => {
+                goals.forEach(goal => {
+                    if (goal.isCompleted) return;
+                    
+                    const today = new Date();
+                    const targetDate = new Date(goal.targetDate);
+                    const timeDiff = targetDate.getTime() - today.getTime();
+                    const daysRemaining = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                    
+                    if (daysRemaining === 30) {
+                        showNotification(`Goal "${goal.name}" has 30 days remaining!`, 'warning');
+                    } else if (daysRemaining === 7) {
+                        showNotification(`Goal "${goal.name}" has 7 days remaining!`, 'danger');
+                    } else if (daysRemaining < 0) {
+                        showNotification(`Goal "${goal.name}" is overdue!`, 'danger');
+                    }
+                });
+            }, 2000);
+        }
+
+        // Initialize modal
+        function initializeModal() {
+            // Set default dates
+            const today = new Date();
+            const nextMonth = new Date(today);
+            nextMonth.setMonth(today.getMonth() + 1);
+            
+            const startDateInput = document.getElementById('startDate');
+            const targetDateInput = document.getElementById('targetDate');
+            
+            if (startDateInput) {
+                startDateInput.valueAsDate = today;
+            }
+            
+            if (targetDateInput) {
+                targetDateInput.valueAsDate = nextMonth;
+                targetDateInput.min = today.toISOString().split('T')[0];
+            }
+        }
+
+        // Select priority
+        function selectPriority(priority, element) {
+            selectedPriority = priority;
+            document.getElementById('goalPriority').value = priority;
+            
+            // Update selected state
+            const priorityButtons = document.querySelectorAll('.priority-button');
+            priorityButtons.forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Create goal modal
+        function createGoal() {
+            const modal = document.getElementById('createGoalModal');
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('createGoalModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                // Reset form
+                document.getElementById('goalForm').reset();
+                initializeModal();
+                
+                // Reset priority to medium
+                selectedPriority = 'medium';
+                document.getElementById('goalPriority').value = 'medium';
+                const priorityButtons = document.querySelectorAll('.priority-button');
+                priorityButtons.forEach(btn => {
+                    if (btn.textContent.includes('Medium')) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        // Save goal
+        function saveGoal() {
+            const name = document.getElementById('goalName').value;
+            const type = document.getElementById('goalType').value;
+            const description = document.getElementById('goalDescription').value;
+            const targetAmount = parseFloat(document.getElementById('targetAmount').value);
+            const currentAmount = parseFloat(document.getElementById('currentAmount').value);
+            const startDate = document.getElementById('startDate').value;
+            const targetDate = document.getElementById('targetDate').value;
+            const monthlyContribution = parseFloat(document.getElementById('monthlyContribution').value);
+            
+            if (!name || !type || !targetAmount || !currentAmount || !startDate || !targetDate || !monthlyContribution) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            if (currentAmount > targetAmount) {
+                showNotification('Current amount cannot exceed target amount', 'error');
+                return;
+            }
+            
+            // Calculate progress
+            const progress = Math.min(Math.round((currentAmount / targetAmount) * 100), 100);
+            
+            // Create new goal
+            const newGoal = {
+                id: goals.length + 1,
+                name: name,
+                type: type,
+                description: description || 'No description provided',
+                targetAmount: targetAmount,
+                currentAmount: currentAmount,
+                startDate: startDate,
+                targetDate: targetDate,
+                priority: selectedPriority,
+                monthlyContribution: monthlyContribution,
+                progress: progress,
+                status: progress === 100 ? 'completed' : 'active',
+                isCompleted: progress === 100,
+                createdAt: new Date().toISOString().split('T')[0]
+            };
+            
+            // Add to goals array
+            goals.unshift(newGoal);
+            
+            // Create initial milestone
+            const firstMilestoneAmount = Math.round(targetAmount * 0.25);
+            milestones.unshift({
+                id: milestones.length + 1,
+                goalId: newGoal.id,
+                title: `Reach $${firstMilestoneAmount.toLocaleString()} milestone`,
+                description: `Save $${firstMilestoneAmount} for "${name}" goal`,
+                targetDate: calculateMilestoneDate(startDate, targetDate, 0.25),
+                isCompleted: currentAmount >= firstMilestoneAmount
+            });
+            
+            // Update UI
+            renderGoals();
+            renderMilestones();
+            
+            // Close modal
+            closeModal();
+            
+            // Show success message
+            showNotification(`Goal "${name}" created successfully!`, 'success');
+            
+            // Switch to appropriate tab
+            switchTab(type === 'other' ? 'all' : type);
+        }
+
+        // Calculate milestone date
+        function calculateMilestoneDate(startDate, targetDate, percentage) {
+            const start = new Date(startDate);
+            const target = new Date(targetDate);
+            const totalTime = target.getTime() - start.getTime();
+            const milestoneTime = start.getTime() + (totalTime * percentage);
+            
+            const milestoneDate = new Date(milestoneTime);
+            return milestoneDate.toISOString().split('T')[0];
+        }
+
+        // Export goals
+        function exportGoals() {
+            showNotification('Exporting goals data...', 'info');
+            setTimeout(() => {
+                showNotification('Goals exported successfully!', 'success');
+            }, 1500);
+        }
+
+        // Refresh milestones
+        function refreshMilestones() {
+            showNotification('Refreshing milestones...', 'info');
+            // In a real app, you would fetch new milestone data
+            setTimeout(() => {
+                showNotification('Milestones refreshed!', 'success');
+            }, 1000);
+        }
+
+        // Quick action functions
+        function createGoalPlan(e) {
+            e.preventDefault();
+            showNotification('Creating goal plan...', 'info');
+            createGoal();
+        }
+
+        function trackProgress(e) {
+            e.preventDefault();
+            showNotification('Opening progress tracker...', 'info');
+        }
+
+        function setReminders(e) {
+            e.preventDefault();
+            showNotification('Setting goal reminders...', 'info');
+        }
+
+        function viewAnalytics(e) {
+            e.preventDefault();
+            showNotification('Opening goal analytics...', 'info');
+        }
+
+        // Toggle user menu
+        function toggleUserMenu() {
+            const userMenuContainer = document.getElementById('user-menu-container');
+            if (userMenuContainer) {
+                userMenuContainer.style.display = 
+                    userMenuContainer.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        // Toggle notifications
+        function toggleNotifications() {
+            showNotification('Notifications feature coming soon!', 'info');
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showNotification('Logging out...', 'info');
+                setTimeout(() => {
+                    showNotification('Logged out successfully!', 'success');
+                    // In a real app, redirect to login page
+                    // window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            if (!container) return;
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-icon">
+                    <i class="fas ${
+                        type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        type === 'warning' ? 'fa-exclamation-triangle' : 
+                        'fa-info-circle'
+                    }"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">${type.charAt(0).toUpperCase() + type.slice(1)}</div>
+                    <div class="notification-message">${message}</div>
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('createGoalModal');
+            if (modal && modal.classList.contains('active')) {
+                if (!modal.querySelector('.modal').contains(event.target) && 
+                    !document.querySelector('[onclick="createGoal()"]').contains(event.target)) {
+                    closeModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

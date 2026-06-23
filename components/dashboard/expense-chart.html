@@ -1,0 +1,111 @@
+<!-- Expense Charts Component -->
+<div class="expense-charts">
+    <div class="section-header">
+        <h2 class="section-title">Expense Analysis</h2>
+        <div class="section-actions">
+            <select class="form-control form-control-sm" id="expenseTimeRange">
+                <option value="month">This Month</option>
+                <option value="quarter">This Quarter</option>
+                <option value="year">This Year</option>
+                <option value="custom">Custom Range</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="charts-grid">
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3>Expense Breakdown</h3>
+                <div class="chart-actions">
+                    <button class="btn-icon btn-sm">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="chart-body">
+                <canvas id="expenseBreakdownChart"></canvas>
+            </div>
+            <div class="chart-footer">
+                <p class="text-sm text-center">Housing accounts for 48% of total expenses</p>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3>Expense Trends</h3>
+                <div class="chart-actions">
+                    <button class="btn-icon btn-sm">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="chart-body">
+                <canvas id="expenseTrendChart"></canvas>
+            </div>
+            <div class="chart-footer">
+                <p class="text-sm text-center">Expenses decreasing by 2.3% monthly</p>
+            </div>
+        </div>
+        
+        <div class="chart-container full-width">
+            <div class="chart-header">
+                <h3>Daily Spending</h3>
+                <div class="chart-actions">
+                    <button class="btn-icon btn-sm">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="chart-body">
+                <canvas id="dailySpendingChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="expense-insights">
+        <h3 class="subsection-title">Spending Insights</h3>
+        <div class="insights-grid">
+            <div class="insight-card">
+                <div class="insight-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="insight-content">
+                    <h4>Food & Dining</h4>
+                    <p>You've spent $450 this month, which is 25% below your budget.</p>
+                    <div class="insight-trend positive">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>Good job!</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div class="insight-content">
+                    <h4>Shopping</h4>
+                    <p>You're approaching your shopping budget limit ($150/$200).</p>
+                    <div class="insight-trend warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Watch out</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="insight-content">
+                    <h4>Transportation</h4>
+                    <p>Transportation costs increased by 15% compared to last month.</p>
+                    <div class="insight-trend negative">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Consider alternatives</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

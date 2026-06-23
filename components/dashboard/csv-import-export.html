@@ -1,0 +1,212 @@
+<!-- CSV Import/Export Component -->
+<div class="csv-import-export">
+    <div class="section-header">
+        <h2 class="section-title">Import & Export Data</h2>
+        <div class="section-actions">
+            <button class="btn btn-secondary btn-sm" id="viewImportHistory">
+                <i class="fas fa-history"></i> History
+            </button>
+        </div>
+    </div>
+    
+    <div class="import-export-grid">
+        <div class="import-section">
+            <div class="import-card">
+                <div class="import-header">
+                    <div class="import-icon">
+                        <i class="fas fa-file-import"></i>
+                    </div>
+                    <h3>Import Transactions</h3>
+                    <p>Upload CSV files from your bank or credit card statements</p>
+                </div>
+                
+                <div class="import-dropzone" id="importDropzone">
+                    <i class="fas fa-cloud-upload-alt dropzone-icon"></i>
+                    <h4>Drop your CSV file here</h4>
+                    <p>or click to browse</p>
+                    <input type="file" id="csvFileInput" accept=".csv" hidden>
+                    <p class="dropzone-note">Supports: CSV files up to 10MB</p>
+                </div>
+                
+                <div class="import-options">
+                    <h4>Import Options</h4>
+                    <div class="form-group">
+                        <label class="form-checkbox">
+                            <input type="checkbox" id="autoCategorize" checked>
+                            <span>Auto-categorize transactions</span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-checkbox">
+                            <input type="checkbox" id="skipDuplicates" checked>
+                            <span>Skip duplicate transactions</span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-checkbox">
+                            <input type="checkbox" id="createCategories">
+                            <span>Create new categories if needed</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary w-100" id="processImport" disabled>
+                    <i class="fas fa-spinner fa-spin" id="importSpinner" style="display: none;"></i>
+                    <span id="importButtonText">Process Import</span>
+                </button>
+            </div>
+            
+            <div class="supported-banks">
+                <h4>Supported Bank Formats</h4>
+                <div class="banks-list">
+                    <div class="bank-item">
+                        <i class="fas fa-university"></i>
+                        <span>Chase Bank</span>
+                    </div>
+                    <div class="bank-item">
+                        <i class="fas fa-university"></i>
+                        <span>Bank of America</span>
+                    </div>
+                    <div class="bank-item">
+                        <i class="fas fa-university"></i>
+                        <span>Wells Fargo</span>
+                    </div>
+                    <div class="bank-item">
+                        <i class="fas fa-university"></i>
+                        <span>Citibank</span>
+                    </div>
+                    <div class="bank-item">
+                        <i class="fab fa-paypal"></i>
+                        <span>PayPal</span>
+                    </div>
+                    <div class="bank-item">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Custom CSV</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="export-section">
+            <div class="export-card">
+                <div class="export-header">
+                    <div class="export-icon">
+                        <i class="fas fa-file-export"></i>
+                    </div>
+                    <h3>Export Data</h3>
+                    <p>Download your financial data in various formats</p>
+                </div>
+                
+                <div class="export-options">
+                    <div class="export-option">
+                        <div class="export-option-icon">
+                            <i class="fas fa-file-csv"></i>
+                        </div>
+                        <div class="export-option-content">
+                            <h4>CSV Format</h4>
+                            <p>Spreadsheet compatible format with all transaction details</p>
+                            <div class="export-option-meta">
+                                <span><i class="fas fa-calendar"></i> All dates</span>
+                                <span><i class="fas fa-filter"></i> All categories</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" id="exportCSV">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                    
+                    <div class="export-option">
+                        <div class="export-option-icon">
+                            <i class="fas fa-file-excel"></i>
+                        </div>
+                        <div class="export-option-content">
+                            <h4>Excel Format</h4>
+                            <p>Formatted Excel file with charts and summaries</p>
+                            <div class="export-option-meta">
+                                <span><i class="fas fa-chart-bar"></i> With charts</span>
+                                <span><i class="fas fa-table"></i> Formatted tables</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" id="exportExcel">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                    
+                    <div class="export-option">
+                        <div class="export-option-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="export-option-content">
+                            <h4>PDF Report</h4>
+                            <p>Printable financial summary report</p>
+                            <div class="export-option-meta">
+                                <span><i class="fas fa-print"></i> Print ready</span>
+                                <span><i class="fas fa-chart-pie"></i> With graphs</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" id="exportPDF">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="export-settings">
+                    <h4>Export Settings</h4>
+                    <div class="form-group">
+                        <label class="form-label">Date Range</label>
+                        <select class="form-control" id="exportDateRange">
+                            <option value="all">All Time</option>
+                            <option value="month">This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Include</label>
+                        <div class="form-checkbox-group">
+                            <label class="form-checkbox">
+                                <input type="checkbox" id="exportTransactions" checked>
+                                <span>Transactions</span>
+                            </label>
+                            <label class="form-checkbox">
+                                <input type="checkbox" id="exportCategories" checked>
+                                <span>Category Data</span>
+                            </label>
+                            <label class="form-checkbox">
+                                <input type="checkbox" id="exportBudgets" checked>
+                                <span>Budget Plans</span>
+                            </label>
+                            <label class="form-checkbox">
+                                <input type="checkbox" id="exportGoals">
+                                <span>Financial Goals</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="import-history">
+        <h3 class="subsection-title">Recent Imports</h3>
+        <div class="history-table-container">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>File Name</th>
+                        <th>Source</th>
+                        <th>Transactions</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="importHistoryTable">
+                    <!-- Import history will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

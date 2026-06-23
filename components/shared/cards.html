@@ -1,0 +1,56 @@
+<!-- Card Component Template -->
+<div class="card {{cardClass}}">
+    {{#if header}}
+    <div class="card-header">
+        {{#if headerIcon}}
+        <div class="card-header-icon">
+            <i class="{{headerIcon}}"></i>
+        </div>
+        {{/if}}
+        <h3 class="card-title">{{title}}</h3>
+        {{#if actions}}
+        <div class="card-actions">
+            {{actions}}
+        </div>
+        {{/if}}
+    </div>
+    {{/if}}
+    
+    <div class="card-body">
+        {{#if body}}
+        {{body}}
+        {{else}}
+        {{content}}
+        {{/if}}
+    </div>
+    
+    {{#if footer}}
+    <div class="card-footer">
+        {{footer}}
+    </div>
+    {{/if}}
+</div>
+
+<!-- Stats Card Variant -->
+<div class="stats-card {{cardClass}}">
+    <div class="stats-card-header">
+        <h3 class="stats-card-title">{{title}}</h3>
+        {{#if icon}}
+        <i class="{{icon}} stats-card-icon"></i>
+        {{/if}}
+    </div>
+    <div class="stats-card-body">
+        <h2 class="stats-card-value">{{value}}</h2>
+        {{#if trend}}
+        <div class="stats-card-trend {{trendClass}}">
+            <i class="{{trendIcon}}"></i>
+            <span>{{trendText}}</span>
+        </div>
+        {{/if}}
+    </div>
+    {{#if footer}}
+    <div class="stats-card-footer">
+        {{footer}}
+    </div>
+    {{/if}}
+</div>

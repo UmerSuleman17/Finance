@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard - Categories</title>
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style/categories.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div id="sidebar-container">
+            <div class="sidebar">
+                <!-- Sidebar Header -->
+                <div class="sidebar-header">
+                    <a href="index.html" class="sidebar-logo">
+                        <div class="sidebar-logo-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>FinanceDash</span>
+                    </a>
+                </div>
+
+                <!-- Sidebar Navigation -->
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-menu-item">
+                            <a href="index.html" class="sidebar-menu-link">
+                                <i class="fas fa-home sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="transactions.html" class="sidebar-menu-link">
+                                <i class="fas fa-exchange-alt sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Transactions</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="budget.html" class="sidebar-menu-link">
+                                <i class="fas fa-wallet sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Budget</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="categories.html" class="sidebar-menu-link active">
+                                <i class="fas fa-tags sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Categories</span>
+                                <span class="sidebar-menu-badge">12</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="accounts.html" class="sidebar-menu-link">
+                                <i class="fas fa-credit-card sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Accounts</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="reports.html" class="sidebar-menu-link">
+                                <i class="fas fa-chart-bar sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Reports</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="settings.html" class="sidebar-menu-link">
+                                <i class="fas fa-cog sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Sidebar Footer -->
+                <div class="sidebar-footer">
+                    <div class="sidebar-user">
+                        <div class="sidebar-user-avatar">JD</div>
+                        <div class="sidebar-user-info">
+                            <div class="sidebar-user-name">John Doe</div>
+                            <div class="sidebar-user-role">Premium User</div>
+                        </div>
+                        <button class="sidebar-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Topbar -->
+        <div id="topbar-container">
+            <div class="topbar">
+                <!-- Left Section -->
+                <div class="topbar-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <div class="topbar-search">
+                        <i class="fas fa-search topbar-search-icon"></i>
+                        <input type="text" class="topbar-search-input" placeholder="Search categories...">
+                    </div>
+                </div>
+
+                <!-- Right Section -->
+                <div class="topbar-right">
+                    <!-- Quick Action Buttons -->
+                    <button class="topbar-icon-button" onclick="createCategory()" title="Create Category">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    
+                    <button class="topbar-icon-button" onclick="exportCategories()" title="Export Categories">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    
+                    <!-- Notifications -->
+                    <button class="topbar-icon-button" onclick="toggleNotifications()" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="topbar-icon-badge">3</span>
+                    </button>
+                    
+                    <!-- User Menu -->
+                    <div class="topbar-user" onclick="toggleUserMenu()">
+                        <div class="topbar-user-avatar">JD</div>
+                        <div class="topbar-user-info">
+                            <div class="topbar-user-name">John Doe</div>
+                            <div class="topbar-user-role">Premium User</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- User Menu Dropdown -->
+        <div id="user-menu-container">
+            <div class="user-menu-header">
+                <h4>Account Settings</h4>
+            </div>
+            <div class="user-menu-items">
+                <a href="profile.html" class="user-menu-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="settings.html" class="user-menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="help.html" class="user-menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Support</span>
+                </a>
+                <div class="user-menu-divider"></div>
+                <button class="user-menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <main class="content-area page-load">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Categories Management</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="exportCategories()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn btn-primary" onclick="createCategory()">
+                            <i class="fas fa-plus"></i> Create Category
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Categories Overview -->
+                <div class="categories-overview">
+                    <div class="overview-card income">
+                        <div class="overview-card-header">
+                            <h3 class="overview-card-title">Income Categories</h3>
+                            <div class="overview-card-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                        </div>
+                        <div class="overview-card-value">5 Categories</div>
+                        <p class="overview-card-subtext">Active income sources</p>
+                    </div>
+                    
+                    <div class="overview-card expense">
+                        <div class="overview-card-header">
+                            <h3 class="overview-card-title">Expense Categories</h3>
+                            <div class="overview-card-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                        </div>
+                        <div class="overview-card-value">12 Categories</div>
+                        <p class="overview-card-subtext">Monthly spending areas</p>
+                    </div>
+                    
+                    <div class="overview-card custom">
+                        <div class="overview-card-header">
+                            <h3 class="overview-card-title">Custom Categories</h3>
+                            <div class="overview-card-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="overview-card-value">8 Categories</div>
+                        <p class="overview-card-subtext">User-defined categories</p>
+                    </div>
+                </div>
+                
+                <!-- Categories Management -->
+                <div class="categories-management">
+                    <div class="section-header">
+                        <h2>Manage Categories</h2>
+                        <div>
+                            <button class="btn btn-outline btn-sm" onclick="showAllCategories()">
+                                <i class="fas fa-eye"></i> Show All
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tabs -->
+                    <div class="categories-tabs">
+                        <button class="tab-button active" onclick="switchTab('all')">
+                            All Categories
+                        </button>
+                        <button class="tab-button" onclick="switchTab('income')">
+                            Income
+                        </button>
+                        <button class="tab-button" onclick="switchTab('expense')">
+                            Expense
+                        </button>
+                        <button class="tab-button" onclick="switchTab('custom')">
+                            Custom
+                        </button>
+                        <button class="tab-button" onclick="switchTab('favorites')">
+                            <i class="fas fa-star"></i> Favorites
+                        </button>
+                    </div>
+                    
+                    <!-- Categories Grid -->
+                    <div class="categories-grid" id="categoriesGrid">
+                        <!-- Categories will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <div class="section-header">
+                        <h2>Recent Category Activity</h2>
+                        <button class="btn btn-secondary btn-sm" onclick="refreshActivity()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    
+                    <div class="activity-list" id="activityList">
+                        <!-- Activity items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>FinanceDash</span>
+                    </div>
+                    <p class="footer-description">
+                        Organize and manage your financial categories for better expense tracking and budget management.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="transactions.html">Transactions</a></li>
+                        <li><a href="budget.html">Budget Planning</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="reports.html">Reports</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Category Types</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="switchTab('income')">Income Categories</a></li>
+                        <li><a href="#" onclick="switchTab('expense')">Expense Categories</a></li>
+                        <li><a href="#" onclick="switchTab('custom')">Custom Categories</a></li>
+                        <li><a href="#" onclick="switchTab('favorites')">Favorite Categories</a></li>
+                        <li><a href="#" onclick="createCategory()">Create New Category</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="tutorials.html">Video Tutorials</a></li>
+                        <li><a href="community.html">Community Forum</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 FinanceDash. All rights reserved. | Version 2.1.0 | Organize your finances with smart categorization</p>
+            </div>
+        </footer>
+        
+        <!-- Create Category Modal -->
+        <div class="modal-overlay" id="createCategoryModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Create New Category</h3>
+                    <button class="modal-close" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="categoryForm">
+                        <div class="form-group">
+                            <label class="form-label">Category Name</label>
+                            <input type="text" class="form-control" id="categoryName" placeholder="Enter category name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Category Type</label>
+                            <select class="form-control form-select" id="categoryType" required>
+                                <option value="">Select type</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="categoryDescription" rows="3" placeholder="Enter category description"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Color</label>
+                            <div class="color-picker" id="colorPicker">
+                                <!-- Colors will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Icon</label>
+                            <div class="icon-picker" id="iconPicker">
+                                <!-- Icons will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-control" id="isFavorite">
+                                <label class="form-label" for="isFavorite" style="display: inline; margin-left: 8px;">
+                                    Mark as favorite
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="saveCategory()">Create Category</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+        });
+
+        // Global variables
+        let categories = [];
+        let activities = [];
+        let currentTab = 'all';
+        let selectedColor = '#4f46e5';
+        let selectedIcon = 'fa-tag';
+
+        // Initialize page
+        function initializePage() {
+            // Load categories data
+            loadCategories();
+            
+            // Load activity data
+            loadActivities();
+            
+            // Setup navigation
+            setupNavigation();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Initialize modal components
+            initializeModal();
+            
+            // Update current date in topbar
+            updateCurrentDate();
+            
+            // Render initial view
+            renderCategories();
+            renderActivities();
+        }
+
+        // Mock categories data
+        function loadCategories() {
+            categories = [
+                {
+                    id: 1,
+                    name: "Salary",
+                    type: "income",
+                    description: "Monthly salary income",
+                    icon: "fa-money-bill-wave",
+                    color: "#10b981",
+                    transactions: 1,
+                    amount: 4200,
+                    isFavorite: true,
+                    createdAt: "2023-10-01"
+                },
+                {
+                    id: 2,
+                    name: "Food & Dining",
+                    type: "expense",
+                    description: "Groceries, restaurants, and food delivery",
+                    icon: "fa-utensils",
+                    color: "#ef4444",
+                    transactions: 12,
+                    amount: 450,
+                    isFavorite: true,
+                    createdAt: "2023-09-15"
+                },
+                {
+                    id: 3,
+                    name: "Housing",
+                    type: "expense",
+                    description: "Rent, mortgage, and utilities",
+                    icon: "fa-home",
+                    color: "#4f46e5",
+                    transactions: 4,
+                    amount: 1250,
+                    isFavorite: true,
+                    createdAt: "2023-09-01"
+                },
+                {
+                    id: 4,
+                    name: "Transportation",
+                    type: "expense",
+                    description: "Gas, public transport, and car maintenance",
+                    icon: "fa-car",
+                    color: "#f59e0b",
+                    transactions: 8,
+                    amount: 320,
+                    isFavorite: false,
+                    createdAt: "2023-08-20"
+                },
+                {
+                    id: 5,
+                    name: "Entertainment",
+                    type: "expense",
+                    description: "Movies, games, and leisure activities",
+                    icon: "fa-film",
+                    color: "#ec4899",
+                    transactions: 6,
+                    amount: 180,
+                    isFavorite: false,
+                    createdAt: "2023-08-15"
+                },
+                {
+                    id: 6,
+                    name: "Healthcare",
+                    type: "expense",
+                    description: "Medical expenses and insurance",
+                    icon: "fa-heartbeat",
+                    color: "#06b6d4",
+                    transactions: 3,
+                    amount: 120,
+                    isFavorite: false,
+                    createdAt: "2023-08-10"
+                },
+                {
+                    id: 7,
+                    name: "Shopping",
+                    type: "expense",
+                    description: "Clothing, electronics, and general shopping",
+                    icon: "fa-shopping-bag",
+                    color: "#8b5cf6",
+                    transactions: 9,
+                    amount: 275,
+                    isFavorite: true,
+                    createdAt: "2023-08-05"
+                },
+                {
+                    id: 8,
+                    name: "Freelance Income",
+                    type: "income",
+                    description: "Side projects and freelance work",
+                    icon: "fa-laptop-code",
+                    color: "#10b981",
+                    transactions: 4,
+                    amount: 850,
+                    isFavorite: false,
+                    createdAt: "2023-07-28"
+                },
+                {
+                    id: 9,
+                    name: "Investment Income",
+                    type: "income",
+                    description: "Dividends and investment returns",
+                    icon: "fa-chart-line",
+                    color: "#10b981",
+                    transactions: 2,
+                    amount: 150,
+                    isFavorite: false,
+                    createdAt: "2023-07-15"
+                },
+                {
+                    id: 10,
+                    name: "Gifts Received",
+                    type: "income",
+                    description: "Gifts and presents received",
+                    icon: "fa-gift",
+                    color: "#10b981",
+                    transactions: 3,
+                    amount: 200,
+                    isFavorite: false,
+                    createdAt: "2023-07-10"
+                },
+                {
+                    id: 11,
+                    name: "Education",
+                    type: "expense",
+                    description: "Courses, books, and learning materials",
+                    icon: "fa-graduation-cap",
+                    color: "#84cc16",
+                    transactions: 5,
+                    amount: 150,
+                    isFavorite: false,
+                    createdAt: "2023-07-05"
+                },
+                {
+                    id: 12,
+                    name: "Travel",
+                    type: "expense",
+                    description: "Vacations and business trips",
+                    icon: "fa-plane",
+                    color: "#3b82f6",
+                    transactions: 2,
+                    amount: 500,
+                    isFavorite: true,
+                    createdAt: "2023-06-25"
+                },
+                {
+                    id: 13,
+                    name: "Subscriptions",
+                    type: "expense",
+                    description: "Monthly subscriptions and memberships",
+                    icon: "fa-newspaper",
+                    color: "#f97316",
+                    transactions: 7,
+                    amount: 89,
+                    isFavorite: false,
+                    createdAt: "2023-06-20"
+                },
+                {
+                    id: 14,
+                    name: "Charity",
+                    type: "custom",
+                    description: "Donations and charitable giving",
+                    icon: "fa-hand-holding-heart",
+                    color: "#ef4444",
+                    transactions: 2,
+                    amount: 100,
+                    isFavorite: false,
+                    createdAt: "2023-06-15"
+                },
+                {
+                    id: 15,
+                    name: "Pet Expenses",
+                    type: "custom",
+                    description: "Pet food, vet bills, and supplies",
+                    icon: "fa-paw",
+                    color: "#8b5cf6",
+                    transactions: 4,
+                    amount: 120,
+                    isFavorite: false,
+                    createdAt: "2023-06-10"
+                }
+            ];
+        }
+
+        // Mock activity data
+        function loadActivities() {
+            activities = [
+                {
+                    id: 1,
+                    type: "added",
+                    title: "New category created",
+                    description: "Created 'Travel' category",
+                    time: "2 hours ago",
+                    icon: "fa-plus"
+                },
+                {
+                    id: 2,
+                    type: "updated",
+                    title: "Category updated",
+                    description: "Updated 'Food & Dining' budget limit",
+                    time: "1 day ago",
+                    icon: "fa-edit"
+                },
+                {
+                    id: 3,
+                    type: "added",
+                    title: "New category created",
+                    description: "Created 'Subscriptions' category",
+                    time: "2 days ago",
+                    icon: "fa-plus"
+                },
+                {
+                    id: 4,
+                    type: "deleted",
+                    title: "Category deleted",
+                    description: "Removed 'Old Insurance' category",
+                    time: "3 days ago",
+                    icon: "fa-trash"
+                },
+                {
+                    id: 5,
+                    type: "updated",
+                    title: "Category reorganized",
+                    description: "Moved categories to new groups",
+                    time: "1 week ago",
+                    icon: "fa-sync"
+                }
+            ];
+        }
+
+        // Render categories based on current tab
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            
+            // Filter categories based on current tab
+            let filteredCategories = categories;
+            
+            switch(currentTab) {
+                case 'income':
+                    filteredCategories = categories.filter(cat => cat.type === 'income');
+                    break;
+                case 'expense':
+                    filteredCategories = categories.filter(cat => cat.type === 'expense');
+                    break;
+                case 'custom':
+                    filteredCategories = categories.filter(cat => cat.type === 'custom');
+                    break;
+                case 'favorites':
+                    filteredCategories = categories.filter(cat => cat.isFavorite);
+                    break;
+                // 'all' shows all categories
+            }
+            
+            // Sort by favorite first, then by name
+            filteredCategories.sort((a, b) => {
+                if (a.isFavorite && !b.isFavorite) return -1;
+                if (!a.isFavorite && b.isFavorite) return 1;
+                return a.name.localeCompare(b.name);
+            });
+            
+            // Render each category card
+            filteredCategories.forEach(category => {
+                const typeLabel = category.type.charAt(0).toUpperCase() + category.type.slice(1);
+                const typeColor = getTypeColor(category.type);
+                
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.style.borderLeft = `4px solid ${category.color}`;
+                
+                card.innerHTML = `
+                    ${category.isFavorite ? '<span class="category-badge"><i class="fas fa-star"></i></span>' : ''}
+                    <div class="category-card-header">
+                        <div class="category-icon" style="background-color: ${category.color}20; color: ${category.color}">
+                            <i class="fas ${category.icon}"></i>
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn-icon btn-sm" onclick="editCategory(${category.id})" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-sm" onclick="toggleFavorite(${category.id})" title="${category.isFavorite ? 'Remove from favorites' : 'Add to favorites'}">
+                                <i class="fas ${category.isFavorite ? 'fa-star' : 'fa-star'}"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <h4 class="category-name">${category.name}</h4>
+                    <p class="category-description">${category.description}</p>
+                    <div class="category-stats">
+                        <div>
+                            <div class="stat-label">Type</div>
+                            <div class="stat-value" style="color: ${typeColor}">${typeLabel}</div>
+                        </div>
+                        <div>
+                            <div class="stat-label">Transactions</div>
+                            <div class="stat-value">${category.transactions}</div>
+                        </div>
+                        <div>
+                            <div class="stat-label">Total</div>
+                            <div class="stat-value">$${category.amount.toFixed(2)}</div>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+            
+            // Update overview cards
+            updateOverviewCards();
+        }
+
+        // Render activities
+        function renderActivities() {
+            const activityList = document.getElementById('activityList');
+            if (!activityList) return;
+            
+            activityList.innerHTML = '';
+            
+            activities.forEach(activity => {
+                const item = document.createElement('div');
+                item.className = 'activity-item';
+                
+                item.innerHTML = `
+                    <div class="activity-icon ${activity.type}">
+                        <i class="fas ${activity.icon}"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">${activity.title}</div>
+                        <div class="activity-description">${activity.description}</div>
+                    </div>
+                    <div class="activity-time">${activity.time}</div>
+                `;
+                
+                activityList.appendChild(item);
+            });
+        }
+
+        // Update overview cards
+        function updateOverviewCards() {
+            const incomeCount = categories.filter(cat => cat.type === 'income').length;
+            const expenseCount = categories.filter(cat => cat.type === 'expense').length;
+            const customCount = categories.filter(cat => cat.type === 'custom').length;
+            
+            // In a real app, you would update these values dynamically
+            console.log(`Income: ${incomeCount}, Expense: ${expenseCount}, Custom: ${customCount}`);
+        }
+
+        // Get type color
+        function getTypeColor(type) {
+            switch(type) {
+                case 'income': return 'var(--secondary)';
+                case 'expense': return 'var(--danger)';
+                case 'custom': return 'var(--warning)';
+                default: return 'var(--gray-600)';
+            }
+        }
+
+        // Switch tab
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Update tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                if (button.textContent.includes(tab.charAt(0).toUpperCase() + tab.slice(1))) {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+            
+            // Special handling for "All Categories" tab
+            if (tab === 'all') {
+                document.querySelector('.tab-button').classList.add('active');
+            }
+            
+            // Render categories for selected tab
+            renderCategories();
+        }
+
+        // Show all categories
+        function showAllCategories() {
+            switchTab('all');
+            showNotification('Showing all categories', 'info');
+        }
+
+        // Toggle favorite status
+        function toggleFavorite(categoryId) {
+            const category = categories.find(cat => cat.id === categoryId);
+            if (category) {
+                category.isFavorite = !category.isFavorite;
+                renderCategories();
+                
+                showNotification(
+                    category.isFavorite 
+                        ? `Added ${category.name} to favorites` 
+                        : `Removed ${category.name} from favorites`,
+                    'success'
+                );
+            }
+        }
+
+        // Edit category
+        function editCategory(categoryId) {
+            const category = categories.find(cat => cat.id === categoryId);
+            if (category) {
+                // In a real app, open edit modal with category data
+                showNotification(`Editing ${category.name} category`, 'info');
+            }
+        }
+
+        // Setup navigation
+        function setupNavigation() {
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const sidebar = document.querySelector('.sidebar');
+            
+            if (mobileMenuToggle && sidebar) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                if (window.innerWidth <= 992 && sidebar && sidebar.classList.contains('active')) {
+                    if (!sidebar.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+            
+            // User menu toggle
+            const userMenuContainer = document.getElementById('user-menu-container');
+            const topbarUser = document.querySelector('.topbar-user');
+            
+            if (topbarUser && userMenuContainer) {
+                topbarUser.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                    userMenuContainer.style.display = 
+                        userMenuContainer.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+            
+            // Close user menu when clicking outside
+            document.addEventListener('click', function() {
+                if (userMenuContainer) {
+                    userMenuContainer.style.display = 'none';
+                }
+            });
+            
+            // Close user menu when clicking inside
+            if (userMenuContainer) {
+                userMenuContainer.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                });
+            }
+            
+            // Theme toggle
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Search functionality
+            const searchInput = document.querySelector('.topbar-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    filterCategories(this.value);
+                });
+                
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performSearch(this.value);
+                    }
+                });
+            }
+            
+            // Window resize handling
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 992) {
+                    const sidebar = document.querySelector('.sidebar');
+                    if (sidebar) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+        }
+
+        // Filter categories
+        function filterCategories(searchTerm) {
+            const grid = document.getElementById('categoriesGrid');
+            if (!grid) return;
+            
+            const cards = grid.querySelectorAll('.category-card');
+            searchTerm = searchTerm.toLowerCase();
+            
+            cards.forEach(card => {
+                const categoryName = card.querySelector('.category-name').textContent.toLowerCase();
+                const categoryDesc = card.querySelector('.category-description').textContent.toLowerCase();
+                
+                if (categoryName.includes(searchTerm) || categoryDesc.includes(searchTerm) || searchTerm === '') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Perform search
+        function performSearch(query) {
+            if (query.trim()) {
+                showNotification(`Searching for: ${query}`, 'info');
+            }
+        }
+
+        // Update current date
+        function updateCurrentDate() {
+            const dateElement = document.querySelector('.topbar-user-info');
+            if (dateElement) {
+                const now = new Date();
+                const options = { 
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                };
+                const dateStr = now.toLocaleDateString('en-US', options);
+                
+                // Find or create date element
+                let dateDisplay = dateElement.querySelector('.current-date');
+                if (!dateDisplay) {
+                    dateDisplay = document.createElement('div');
+                    dateDisplay.className = 'current-date';
+                    dateDisplay.style.fontSize = 'var(--font-size-xs)';
+                    dateDisplay.style.color = 'var(--gray-500)';
+                    dateElement.appendChild(dateDisplay);
+                }
+                dateDisplay.textContent = dateStr;
+            }
+        }
+
+        // Initialize modal
+        function initializeModal() {
+            // Color options
+            const colors = [
+                '#4f46e5', '#10b981', '#ef4444', '#f59e0b', '#8b5cf6',
+                '#06b6d4', '#ec4899', '#84cc16', '#f97316', '#3b82f6'
+            ];
+            
+            const colorPicker = document.getElementById('colorPicker');
+            if (colorPicker) {
+                colorPicker.innerHTML = '';
+                colors.forEach(color => {
+                    const colorOption = document.createElement('div');
+                    colorOption.className = 'color-option';
+                    colorOption.style.backgroundColor = color;
+                    colorOption.onclick = () => selectColor(color, colorOption);
+                    
+                    if (color === selectedColor) {
+                        colorOption.classList.add('selected');
+                    }
+                    
+                    colorPicker.appendChild(colorOption);
+                });
+            }
+            
+            // Icon options
+            const icons = [
+                'fa-tag', 'fa-home', 'fa-utensils', 'fa-car', 'fa-film',
+                'fa-shopping-bag', 'fa-heartbeat', 'fa-graduation-cap',
+                'fa-plane', 'fa-newspaper', 'fa-gift', 'fa-laptop-code',
+                'fa-chart-line', 'fa-hand-holding-heart', 'fa-paw',
+                'fa-money-bill-wave', 'fa-wallet', 'fa-credit-card'
+            ];
+            
+            const iconPicker = document.getElementById('iconPicker');
+            if (iconPicker) {
+                iconPicker.innerHTML = '';
+                icons.forEach(icon => {
+                    const iconOption = document.createElement('div');
+                    iconOption.className = 'icon-option';
+                    iconOption.innerHTML = `<i class="fas ${icon}"></i>`;
+                    iconOption.onclick = () => selectIcon(icon, iconOption);
+                    
+                    if (icon === selectedIcon) {
+                        iconOption.classList.add('selected');
+                    }
+                    
+                    iconPicker.appendChild(iconOption);
+                });
+            }
+        }
+
+        // Select color
+        function selectColor(color, element) {
+            selectedColor = color;
+            
+            // Update selected state
+            const colorOptions = document.querySelectorAll('.color-option');
+            colorOptions.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // Select icon
+        function selectIcon(icon, element) {
+            selectedIcon = icon;
+            
+            // Update selected state
+            const iconOptions = document.querySelectorAll('.icon-option');
+            iconOptions.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // Create category modal
+        function createCategory() {
+            const modal = document.getElementById('createCategoryModal');
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('createCategoryModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                // Reset form
+                document.getElementById('categoryForm').reset();
+            }
+        }
+
+        // Save category
+        function saveCategory() {
+            const name = document.getElementById('categoryName').value;
+            const type = document.getElementById('categoryType').value;
+            const description = document.getElementById('categoryDescription').value;
+            const isFavorite = document.getElementById('isFavorite').checked;
+            
+            if (!name || !type) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Create new category
+            const newCategory = {
+                id: categories.length + 1,
+                name: name,
+                type: type,
+                description: description || 'No description provided',
+                icon: selectedIcon,
+                color: selectedColor,
+                transactions: 0,
+                amount: 0,
+                isFavorite: isFavorite,
+                createdAt: new Date().toISOString().split('T')[0]
+            };
+            
+            // Add to categories array
+            categories.unshift(newCategory);
+            
+            // Add activity
+            activities.unshift({
+                id: activities.length + 1,
+                type: "added",
+                title: "New category created",
+                description: `Created '${name}' category`,
+                time: "Just now",
+                icon: "fa-plus"
+            });
+            
+            // Update UI
+            renderCategories();
+            renderActivities();
+            
+            // Close modal
+            closeModal();
+            
+            // Show success message
+            showNotification(`Category "${name}" created successfully!`, 'success');
+            
+            // Switch to appropriate tab
+            switchTab(type === 'custom' ? 'custom' : type);
+        }
+
+        // Export categories
+        function exportCategories() {
+            showNotification('Exporting categories data...', 'info');
+            setTimeout(() => {
+                showNotification('Categories exported successfully!', 'success');
+            }, 1500);
+        }
+
+        // Refresh activity
+        function refreshActivity() {
+            showNotification('Refreshing activity...', 'info');
+            // In a real app, you would fetch new activity data
+            setTimeout(() => {
+                showNotification('Activity refreshed!', 'success');
+            }, 1000);
+        }
+
+        // Toggle user menu
+        function toggleUserMenu() {
+            const userMenuContainer = document.getElementById('user-menu-container');
+            if (userMenuContainer) {
+                userMenuContainer.style.display = 
+                    userMenuContainer.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        // Toggle notifications
+        function toggleNotifications() {
+            showNotification('Notifications feature coming soon!', 'info');
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showNotification('Logging out...', 'info');
+                setTimeout(() => {
+                    showNotification('Logged out successfully!', 'success');
+                    // In a real app, redirect to login page
+                    // window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            if (!container) return;
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-icon">
+                    <i class="fas ${
+                        type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        type === 'warning' ? 'fa-exclamation-triangle' : 
+                        'fa-info-circle'
+                    }"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">${type.charAt(0).toUpperCase() + type.slice(1)}</div>
+                    <div class="notification-message">${message}</div>
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('createCategoryModal');
+            if (modal && modal.classList.contains('active')) {
+                if (!modal.querySelector('.modal').contains(event.target) && 
+                    !document.querySelector('[onclick="createCategory()"]').contains(event.target)) {
+                    closeModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

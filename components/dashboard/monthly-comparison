@@ -1,0 +1,118 @@
+<!-- Monthly Comparison Component -->
+<div class="monthly-comparison">
+    <div class="section-header">
+        <h2 class="section-title">Monthly Comparison</h2>
+        <div class="section-actions">
+            <select class="form-control form-control-sm" id="comparisonPeriod">
+                <option value="3">Last 3 Months</option>
+                <option value="6" selected>Last 6 Months</option>
+                <option value="12">Last 12 Months</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="comparison-summary">
+        <div class="summary-card">
+            <h3>Income vs Expenses</h3>
+            <div class="comparison-stats">
+                <div class="comparison-stat">
+                    <span class="stat-label">Average Income</span>
+                    <span class="stat-value positive">$5,150.00</span>
+                    <span class="stat-change positive">+3.1%</span>
+                </div>
+                <div class="comparison-stat">
+                    <span class="stat-label">Average Expenses</span>
+                    <span class="stat-value">$2,520.00</span>
+                    <span class="stat-change negative">-2.3%</span>
+                </div>
+                <div class="comparison-stat">
+                    <span class="stat-label">Average Savings</span>
+                    <span class="stat-value positive">$2,630.00</span>
+                    <span class="stat-change positive">+8.7%</span>
+                </div>
+                <div class="comparison-stat">
+                    <span class="stat-label">Savings Rate</span>
+                    <span class="stat-value positive">51.1%</span>
+                    <span class="stat-change positive">+4.2%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="comparison-charts">
+        <div class="chart-container">
+            <div class="chart-header">
+                <h4>Income & Expense Trend</h4>
+            </div>
+            <div class="chart-body">
+                <canvas id="incomeExpenseChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-header">
+                <h4>Monthly Savings</h4>
+            </div>
+            <div class="chart-body">
+                <canvas id="savingsChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="monthly-details">
+        <h3 class="subsection-title">Monthly Breakdown</h3>
+        <div class="monthly-table-container">
+            <table class="monthly-table">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Income</th>
+                        <th>Expenses</th>
+                        <th>Savings</th>
+                        <th>Savings Rate</th>
+                        <th>Budget Utilization</th>
+                        <th>Trend</th>
+                    </tr>
+                </thead>
+                <tbody id="monthlyBreakdown">
+                    <!-- Monthly data will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="comparison-insights">
+        <h3 class="subsection-title">Key Insights</h3>
+        <div class="insights-list">
+            <div class="insight-item">
+                <div class="insight-icon positive">
+                    <i class="fas fa-trend-up"></i>
+                </div>
+                <div class="insight-content">
+                    <h4>Income Growth</h4>
+                    <p>Your income has increased by 12.5% over the last 6 months.</p>
+                </div>
+            </div>
+            
+            <div class="insight-item">
+                <div class="insight-icon positive">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="insight-content">
+                    <h4>Expense Control</h4>
+                    <p>You've successfully reduced expenses by 8.2% in the last quarter.</p>
+                </div>
+            </div>
+            
+            <div class="insight-item">
+                <div class="insight-icon warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="insight-content">
+                    <h4>Seasonal Spending</h4>
+                    <p>December shows consistently higher spending (holiday season).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

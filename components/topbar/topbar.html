@@ -1,0 +1,40 @@
+<!-- Topbar Component -->
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="breadcrumb">
+            <span class="breadcrumb-item">Dashboard</span>
+            <i class="fas fa-chevron-right breadcrumb-separator"></i>
+            <span class="breadcrumb-item active" id="currentPage">Overview</span>
+        </div>
+    </div>
+    
+    <div class="topbar-right">
+        <div class="topbar-search">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search transactions...">
+        </div>
+        
+        <div class="topbar-actions">
+            <button class="topbar-action-btn" id="themeToggle" title="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            
+            <div class="topbar-action-btn notification-btn" id="notificationBtn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </div>
+            
+            <div class="topbar-action-btn quick-add-btn" id="quickAddBtn" title="Quick add transaction">
+                <i class="fas fa-plus"></i>
+            </div>
+            
+            <div class="topbar-date">
+                <i class="fas fa-calendar-alt"></i>
+                <span id="currentDate">October 20, 2023</span>
+            </div>
+        </div>
+    </div>
+</header>

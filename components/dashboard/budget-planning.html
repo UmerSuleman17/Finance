@@ -1,0 +1,62 @@
+<!-- Budget Planning Component -->
+<div class="budget-planning">
+    <div class="section-header">
+        <h2 class="section-title">Budget Planning</h2>
+        <div class="section-actions">
+            <button class="btn btn-secondary btn-sm">
+                <i class="fas fa-print"></i> Print
+            </button>
+            <button class="btn btn-primary btn-sm" id="addBudgetCategory">
+                <i class="fas fa-plus"></i> Add Category
+            </button>
+        </div>
+    </div>
+    
+    <div class="budget-summary">
+        <div class="budget-summary-card">
+            <h3>Budget Summary</h3>
+            <div class="budget-stats">
+                <div class="budget-stat">
+                    <span class="budget-stat-label">Total Budget</span>
+                    <span class="budget-stat-value" id="totalBudget">$4,000.00</span>
+                </div>
+                <div class="budget-stat">
+                    <span class="budget-stat-label">Spent This Month</span>
+                    <span class="budget-stat-value" id="spentThisMonth">$2,450.00</span>
+                </div>
+                <div class="budget-stat">
+                    <span class="budget-stat-label">Remaining</span>
+                    <span class="budget-stat-value positive" id="remainingBudget">$1,550.00</span>
+                </div>
+                <div class="budget-stat">
+                    <span class="budget-stat-label">Daily Average</span>
+                    <span class="budget-stat-value" id="dailyAverage">$81.67</span>
+                </div>
+            </div>
+            
+            <div class="budget-progress">
+                <div class="progress-labels">
+                    <span>Budget Utilization</span>
+                    <span id="budgetUtilizationPercent">61.25%</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 61.25%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="budget-categories">
+        <h3 class="subsection-title">Budget Categories</h3>
+        <div class="categories-grid" id="budgetCategoriesGrid">
+            <!-- Categories will be loaded here -->
+        </div>
+    </div>
+    
+    <div class="budget-forecast">
+        <h3 class="subsection-title">Budget Forecast</h3>
+        <div class="forecast-chart-container">
+            <canvas id="budgetForecastChart"></canvas>
+        </div>
+    </div>
+</div>

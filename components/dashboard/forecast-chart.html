@@ -1,0 +1,186 @@
+<!-- Forecast Charts Component -->
+<div class="forecast-charts">
+    <div class="section-header">
+        <h2 class="section-title">Financial Forecast</h2>
+        <div class="section-actions">
+            <select class="form-control form-control-sm" id="forecastPeriod">
+                <option value="3">3 Months</option>
+                <option value="6" selected>6 Months</option>
+                <option value="12">12 Months</option>
+                <option value="24">24 Months</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="forecast-summary">
+        <div class="forecast-metrics">
+            <div class="metric-card">
+                <h3>Projected Balance</h3>
+                <div class="metric-value">$31,450.00</div>
+                <div class="metric-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+28% in 6 months</span>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <h3>Monthly Savings Rate</h3>
+                <div class="metric-value">45%</div>
+                <div class="metric-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+3% improvement</span>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <h3>Goal Progress</h3>
+                <div class="metric-value">78%</div>
+                <div class="metric-change">
+                    <i class="fas fa-chart-line"></i>
+                    <span>On track</span>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <h3>Risk Level</h3>
+                <div class="metric-value">Low</div>
+                <div class="metric-change">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Stable forecast</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="forecast-charts-grid">
+        <div class="chart-container">
+            <div class="chart-header">
+                <h4>Balance Forecast</h4>
+                <div class="chart-legend">
+                    <span class="legend-item">
+                        <span class="legend-color" style="background-color: var(--color-primary-500);"></span>
+                        Projected
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-color" style="background-color: var(--color-success);"></span>
+                        Historical
+                    </span>
+                </div>
+            </div>
+            <div class="chart-body">
+                <canvas id="balanceForecastChart"></canvas>
+            </div>
+            <div class="chart-footer">
+                <p class="text-sm">Based on current spending patterns and income</p>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-header">
+                <h4>Expense Forecast</h4>
+                <div class="chart-legend">
+                    <span class="legend-item">
+                        <span class="legend-color" style="background-color: var(--color-warning);"></span>
+                        Essential
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-color" style="background-color: var(--color-danger);"></span>
+                        Discretionary
+                    </span>
+                </div>
+            </div>
+            <div class="chart-body">
+                <canvas id="expenseForecastChart"></canvas>
+            </div>
+            <div class="chart-footer">
+                <p class="text-sm">Projected monthly expense breakdown</p>
+            </div>
+        </div>
+        
+        <div class="chart-container full-width">
+            <div class="chart-header">
+                <h4>Savings & Investment Forecast</h4>
+            </div>
+            <div class="chart-body">
+                <canvas id="savingsForecastChart"></canvas>
+            </div>
+            <div class="chart-footer">
+                <p class="text-sm">Includes projected returns on investments (5% annual)</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="forecast-assumptions">
+        <h3 class="subsection-title">Forecast Assumptions</h3>
+        <div class="assumptions-list">
+            <div class="assumption-item">
+                <div class="assumption-header">
+                    <h4>Income Growth</h4>
+                    <span class="assumption-value">3% annually</span>
+                </div>
+                <p>Based on historical income growth and career trajectory</p>
+                <button class="btn-text btn-sm">Edit assumption</button>
+            </div>
+            
+            <div class="assumption-item">
+                <div class="assumption-header">
+                    <h4>Expense Inflation</h4>
+                    <span class="assumption-value">2.5% annually</span>
+                </div>
+                <p>Based on average inflation rate and lifestyle changes</p>
+                <button class="btn-text btn-sm">Edit assumption</button>
+            </div>
+            
+            <div class="assumption-item">
+                <div class="assumption-header">
+                    <h4>Investment Returns</h4>
+                    <span class="assumption-value">5% annually</span>
+                </div>
+                <p>Conservative estimate based on diversified portfolio</p>
+                <button class="btn-text btn-sm">Edit assumption</button>
+            </div>
+            
+            <div class="assumption-item">
+                <div class="assumption-header">
+                    <h4>Major Expenses</h4>
+                    <span class="assumption-value">Planned</span>
+                </div>
+                <p>Includes planned vacations, car maintenance, etc.</p>
+                <button class="btn-text btn-sm">Edit assumption</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="forecast-scenarios">
+        <h3 class="subsection-title">Scenario Analysis</h3>
+        <div class="scenarios-tabs">
+            <div class="scenario-tabs">
+                <button class="scenario-tab active" data-scenario="base">Base Case</button>
+                <button class="scenario-tab" data-scenario="optimistic">Optimistic</button>
+                <button class="scenario-tab" data-scenario="pessimistic">Pessimistic</button>
+                <button class="scenario-tab" data-scenario="custom">Custom</button>
+            </div>
+            
+            <div class="scenario-content active" id="baseScenario">
+                <div class="scenario-description">
+                    <h4>Base Case Scenario</h4>
+                    <p>Assumes current trends continue with moderate growth and stable expenses.</p>
+                </div>
+                <div class="scenario-metrics">
+                    <div class="scenario-metric">
+                        <span class="metric-label">6-month Projection</span>
+                        <span class="metric-value positive">$31,450</span>
+                    </div>
+                    <div class="scenario-metric">
+                        <span class="metric-label">Savings Rate</span>
+                        <span class="metric-value">45%</span>
+                    </div>
+                    <div class="scenario-metric">
+                        <span class="metric-label">Risk Level</span>
+                        <span class="metric-value">Low</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,184 @@
+<!-- Bank Transactions Component -->
+<div class="bank-transactions">
+    <div class="section-header">
+        <h2 class="section-title">Bank Transactions</h2>
+        <div class="section-actions">
+            <button class="btn btn-secondary btn-sm" id="syncAccounts">
+                <i class="fas fa-sync-alt"></i> Sync All
+            </button>
+            <button class="btn btn-primary btn-sm" id="addTransaction">
+                <i class="fas fa-plus"></i> Add Transaction
+            </button>
+        </div>
+    </div>
+    
+    <div class="accounts-summary">
+        <div class="accounts-list">
+            <div class="account-card active">
+                <div class="account-header">
+                    <div class="account-info">
+                        <div class="account-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div>
+                            <h4>Chase Checking</h4>
+                            <p class="text-light">****4582</p>
+                        </div>
+                    </div>
+                    <div class="account-balance">
+                        <span class="balance-amount">$8,450.75</span>
+                        <span class="balance-change positive">+$250.00</span>
+                    </div>
+                </div>
+                <div class="account-footer">
+                    <span class="text-sm">Last sync: 2 hours ago</span>
+                    <button class="btn-icon btn-sm">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="account-card">
+                <div class="account-header">
+                    <div class="account-info">
+                        <div class="account-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <h4>Chase Sapphire</h4>
+                            <p class="text-light">****7391</p>
+                        </div>
+                    </div>
+                    <div class="account-balance">
+                        <span class="balance-amount">-$1,250.50</span>
+                        <span class="balance-change negative">-$450.00</span>
+                    </div>
+                </div>
+                <div class="account-footer">
+                    <span class="text-sm">Due: Nov 15</span>
+                    <button class="btn-icon btn-sm">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="account-card">
+                <div class="account-header">
+                    <div class="account-info">
+                        <div class="account-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div>
+                            <h4>Savings Account</h4>
+                            <p class="text-light">****9012</p>
+                        </div>
+                    </div>
+                    <div class="account-balance">
+                        <span class="balance-amount">$12,580.00</span>
+                        <span class="balance-change positive">+$580.00</span>
+                    </div>
+                </div>
+                <div class="account-footer">
+                    <span class="text-sm">APY: 1.5%</span>
+                    <button class="btn-icon btn-sm">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="add-account-card">
+                <div class="add-account-content">
+                    <i class="fas fa-plus"></i>
+                    <span>Add Account</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="transactions-section">
+        <div class="transactions-header">
+            <h3>Recent Transactions</h3>
+            <div class="transaction-filters">
+                <div class="filter-group">
+                    <label class="form-label">Account</label>
+                    <select class="form-control form-control-sm" id="accountFilter">
+                        <option value="all">All Accounts</option>
+                        <option value="checking">Chase Checking</option>
+                        <option value="credit">Chase Sapphire</option>
+                        <option value="savings">Savings Account</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="form-label">Type</label>
+                    <select class="form-control form-control-sm" id="typeFilter">
+                        <option value="all">All Types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                        <option value="transfer">Transfer</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="form-label">Date</label>
+                    <select class="form-control form-control-sm" id="dateFilter">
+                        <option value="7">Last 7 days</option>
+                        <option value="30" selected>Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="transactions-table-container">
+            <table class="transactions-table">
+                <thead>
+                    <tr>
+                        <th>
+                            <label class="form-checkbox">
+                                <input type="checkbox" id="selectAll">
+                                <span></span>
+                            </label>
+                        </th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Account</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionsTable">
+                    <!-- Transactions will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="transactions-footer">
+            <div class="selected-actions" id="selectedActions" style="display: none;">
+                <span id="selectedCount">0 transactions selected</span>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary btn-sm" id="categorizeSelected">
+                        <i class="fas fa-tag"></i> Categorize
+                    </button>
+                    <button class="btn btn-secondary btn-sm" id="exportSelected">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                    <button class="btn btn-danger btn-sm" id="deleteSelected">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <button class="btn-icon" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <span class="pagination-info">1-10 of 245</span>
+                <button class="btn-icon">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

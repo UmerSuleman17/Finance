@@ -1,0 +1,83 @@
+
+## Getting Started
+
+1. **Clone or download** the project files
+2. **Open `index.html`** in a modern web browser
+3. **No installation required** - works directly in browser
+
+## Usage
+
+### Navigation
+- Use the sidebar to navigate between different sections
+- Click on dashboard widgets for detailed views
+- Use the topbar search to find specific transactions
+
+### Budget Planning
+1. Go to Budget Planning section
+2. Set monthly budget for each category
+3. Track spending against budgets in real-time
+
+### Importing Data
+1. Go to Import/Export section
+2. Drag & drop CSV files from your bank
+3. Transactions will be automatically categorized
+
+### Exporting Data
+1. Go to Import/Export section
+2. Choose export format (CSV, PDF, Excel)
+3. Select date range and data to include
+
+### Goal Tracking
+1. Go to Goal Tracking section
+2. Create new financial goals
+3. Track progress with visual indicators
+
+## Theme System
+
+The dashboard uses a CSS variable-based theme system:
+
+- **Light Theme**: Default professional theme
+- **Dark Theme**: Reduced eye strain for night use
+- **Toggle**: Click the moon/sun icon in topbar
+
+## Customization
+
+### Changing Colors
+Edit `styles/base/colors.css` to modify the color scheme.
+
+### Adding Components
+1. Create new HTML files in `components/` directory
+2. Import them in main HTML files
+3. Style them in `styles/global.css`
+
+### Modifying Charts
+Edit `components/shared/charts.js` to customize chart configurations.
+
+## Browser Support
+
+- Chrome 60+
+- Firefox 55+
+- Safari 12+
+- Edge 79+
+
+## Dependencies
+
+- [Chart.js](https://www.chartjs.org/) - Charting library
+- [Font Awesome](https://fontawesome.com/) - Icons
+- Google Fonts (Inter) - Typography
+
+## Future Enhancements
+
+- Backend integration with real bank APIs
+- User authentication
+- Recurring transaction management
+- Investment portfolio tracking
+- Mobile app version
+
+## License
+
+This project is for educational and personal use.
+
+## Support
+
+For issues or feature requests, please create an issue in the repository.

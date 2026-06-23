@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard - Settings</title>
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style/settings.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div id="sidebar-container">
+            <div class="sidebar">
+                <!-- Sidebar Header -->
+                <div class="sidebar-header">
+                    <a href="index.html" class="sidebar-logo">
+                        <div class="sidebar-logo-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>FinanceDash</span>
+                    </a>
+                </div>
+
+                <!-- Sidebar Navigation -->
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-menu-item">
+                            <a href="index.html" class="sidebar-menu-link">
+                                <i class="fas fa-home sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="transaction.html" class="sidebar-menu-link">
+                                <i class="fas fa-exchange-alt sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Transactions</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="budget.html" class="sidebar-menu-link">
+                                <i class="fas fa-wallet sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Budget</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="categories.html" class="sidebar-menu-link">
+                                <i class="fas fa-tags sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Categories</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="goals.html" class="sidebar-menu-link">
+                                <i class="fas fa-bullseye sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Goals</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="accounts.html" class="sidebar-menu-link">
+                                <i class="fas fa-credit-card sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Accounts</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="reports.html" class="sidebar-menu-link">
+                                <i class="fas fa-chart-bar sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Reports</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="settings.html" class="sidebar-menu-link active">
+                                <i class="fas fa-cog sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Sidebar Footer -->
+                <div class="sidebar-footer">
+                    <div class="sidebar-user">
+                        <div class="sidebar-user-avatar">JD</div>
+                        <div class="sidebar-user-info">
+                            <div class="sidebar-user-name">John Doe</div>
+                            <div class="sidebar-user-role">Premium User</div>
+                        </div>
+                        <button class="sidebar-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Topbar -->
+        <div id="topbar-container">
+            <div class="topbar">
+                <!-- Left Section -->
+                <div class="topbar-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <div class="topbar-search">
+                        <i class="fas fa-search topbar-search-icon"></i>
+                        <input type="text" class="topbar-search-input" placeholder="Search settings...">
+                    </div>
+                </div>
+
+                <!-- Right Section -->
+                <div class="topbar-right">
+                    <!-- Quick Action Buttons -->
+                    <button class="topbar-icon-button" onclick="saveSettings()" title="Save Settings">
+                        <i class="fas fa-save"></i>
+                    </button>
+                    
+                    <button class="topbar-icon-button" onclick="exportSettings()" title="Export Settings">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    
+                    <!-- Notifications -->
+                    <button class="topbar-icon-button" onclick="toggleNotifications()" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="topbar-icon-badge">2</span>
+                    </button>
+                    
+                    <!-- User Menu -->
+                    <div class="topbar-user" onclick="toggleUserMenu()">
+                        <div class="topbar-user-avatar">JD</div>
+                        <div class="topbar-user-info">
+                            <div class="topbar-user-name">John Doe</div>
+                            <div class="topbar-user-role">Premium User</div>
+                        </div>
+                        <i class="fas fa chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- User Menu Dropdown -->
+        <div id="user-menu-container">
+            <div class="user-menu-header">
+                <h4>Account Settings</h4>
+            </div>
+            <div class="user-menu-items">
+                <a href="profile.html" class="user-menu-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="settings.html" class="user-menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="help.html" class="user-menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Support</span>
+                </a>
+                <div class="user-menu-divider"></div>
+                <button class="user-menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <main class="content-area page-load">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Settings</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="resetSettings()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                        <button class="btn btn-primary" onclick="saveSettings()">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Settings Container -->
+                <div class="settings-container">
+                    <div class="settings-tabs">
+                        <!-- Sidebar Tabs -->
+                        <div class="tabs-sidebar">
+                            <div class="tabs-list">
+                                <button class="tab-link active" data-tab="profile">
+                                    <i class="fas fa-user"></i> Profile
+                                </button>
+                                <button class="tab-link" data-tab="preferences">
+                                    <i class="fas fa-cog"></i> Preferences
+                                </button>
+                                <button class="tab-link" data-tab="notifications">
+                                    <i class="fas fa-bell"></i> Notifications
+                                </button>
+                                <button class="tab-link" data-tab="security">
+                                    <i class="fas fa-shield-alt"></i> Security
+                                </button>
+                                <button class="tab-link" data-tab="categories">
+                                    <i class="fas fa-tags"></i> Categories
+                                </button>
+                                <button class="tab-link" data-tab="accounts">
+                                    <i class="fas fa-university"></i> Accounts
+                                </button>
+                                <button class="tab-link" data-tab="data">
+                                    <i class="fas fa-database"></i> Data Management
+                                </button>
+                                <button class="tab-link" data-tab="import-export">
+                                    <i class="fas fa-file-import"></i> Import/Export
+                                </button>
+                                <button class="tab-link" data-tab="api">
+                                    <i class="fas fa-code"></i> API & Integrations
+                                </button>
+                                <button class="tab-link" data-tab="about">
+                                    <i class="fas fa-info-circle"></i> About
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Tab Content -->
+                        <div class="tabs-content">
+                            <!-- Profile Tab -->
+                            <div class="tab-pane active" id="profileTab">
+                                <div class="settings-section">
+                                    <h2>Profile Settings</h2>
+                                    <p class="section-description">Manage your personal information and account details.</p>
+                                    
+                                    <div class="profile-header">
+                                        <div class="avatar-upload">
+                                            <div class="avatar-preview">
+                                                <img src="https://ui-avatars.com/api/?name=John+Doe&background=3b82f6&color=fff&size=120" 
+                                                     alt="Profile" id="avatarPreview">
+                                            </div>
+                                            <div class="avatar-actions">
+                                                <button class="btn btn-secondary btn-sm" onclick="changeAvatar()">
+                                                    <i class="fas fa-camera"></i> Change Photo
+                                                </button>
+                                                <button class="btn btn-outline btn-sm" onclick="removeAvatar()">
+                                                    Remove
+                                                </button>
+                                                <input type="file" id="avatarUpload" accept="image/*" hidden>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="profile-info">
+                                            <h3>John Doe</h3>
+                                            <p class="text-muted">john.doe@example.com</p>
+                                            <p class="text-muted">Member since October 2022</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="profile-form">
+                                        <div class="form-grid">
+                                            <div class="form-group">
+                                                <label class="form-label">First Name</label>
+                                                <input type="text" class="form-control" id="firstName" value="John">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label">Last Name</label>
+                                                <input type="text" class="form-control" id="lastName" value="Doe">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label">Email Address</label>
+                                                <input type="email" class="form-control" id="email" value="john.doe@example.com">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label">Phone Number</label>
+                                                <input type="tel" class="form-control" id="phone" value="+1 (555) 123-4567">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label">Date of Birth</label>
+                                                <input type="date" class="form-control" id="dob" value="1990-01-15">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label">Country</label>
+                                                <select class="form-control form-select" id="country">
+                                                    <option value="US" selected>United States</option>
+                                                    <option value="CA">Canada</option>
+                                                    <option value="UK">United Kingdom</option>
+                                                    <option value="AU">Australia</option>
+                                                    <option value="DE">Germany</option>
+                                                    <option value="FR">France</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label">Timezone</label>
+                                                <select class="form-control form-select" id="timezone">
+                                                    <option value="America/New_York" selected>Eastern Time (ET)</option>
+                                                    <option value="America/Chicago">Central Time (CT)</option>
+                                                    <option value="America/Denver">Mountain Time (MT)</option>
+                                                    <option value="America/Los_Angeles">Pacific Time (PT)</option>
+                                                    <option value="Europe/London">Greenwich Mean Time (GMT)</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label">Currency</label>
+                                                <select class="form-control form-select" id="currency">
+                                                    <option value="USD" selected>US Dollar ($)</option>
+                                                    <option value="EUR">Euro (€)</option>
+                                                    <option value="GBP">British Pound (£)</option>
+                                                    <option value="CAD">Canadian Dollar (C$)</option>
+                                                    <option value="AUD">Australian Dollar (A$)</option>
+                                                    <option value="JPY">Japanese Yen (¥)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-actions">
+                                            <button class="btn btn-primary" onclick="updateProfile()">
+                                                Update Profile
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Preferences Tab -->
+                            <div class="tab-pane" id="preferencesTab">
+                                <div class="settings-section">
+                                    <h2>Preferences</h2>
+                                    <p class="section-description">Customize your dashboard experience.</p>
+                                    
+                                    <div class="preferences-grid">
+                                        <div class="preference-card">
+                                            <h3>Display Settings</h3>
+                                            
+                                            <div class="preference-item">
+                                                <div class="preference-info">
+                                                    <h4>Theme</h4>
+                                                    <p>Choose between light and dark mode</p>
+                                                </div>
+                                                <div class="preference-control">
+                                                    <div class="theme-switch">
+                                                        <button class="theme-option active" data-theme="light">
+                                                            <i class="fas fa-sun"></i> Light
+                                                        </button>
+                                                        <button class="theme-option" data-theme="dark">
+                                                            <i class="fas fa-moon"></i> Dark
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="preference-item">
+                                                <div class="preference-info">
+                                                    <h4>Default Dashboard View</h4>
+                                                    <p>Choose what you see first when logging in</p>
+                                                </div>
+                                                <div class="preference-control">
+                                                    <select class="form-control form-select" id="defaultView">
+                                                        <option value="overview" selected>Overview</option>
+                                                        <option value="transactions">Transactions</option>
+                                                        <option value="budget">Budget</option>
+                                                        <option value="reports">Reports</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="preference-item">
+                                                <div class="preference-info">
+                                                    <h4>Chart Animations</h4>
+                                                    <p>Enable or disable chart animations</p>
+                                                </div>
+                                                <div class="preference-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="chartAnimations" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="preference-item">
+                                                <div class="preference-info">
+                                                    <h4>Compact Mode</h4>
+                                                    <p>Use compact spacing for tables and lists</p>
+                                                </div>
+                                                <div class="preference-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="compactMode">
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="preference-card">
+                                            <h3>Financial Settings</h3>
+                                            
+                                            <div class="preference-item">
+                                                <div class="preference-info">
+                                                    <h4>Start of Week</h4>
+                                                    <p>Choose which day starts your week</p>
+                                                </div>
+                                                <div class="preference-control">
+                                                    <select class="form-control form-select" id="weekStart">
+                                                        <option value="0">Sunday</option>
+                                                        <option value="1" selected>Monday</option>
+                                                        <option value="6">Saturday</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="preference-item">
+                                                <div class="preference-info">
+                                                    <h4>Start of Month</h4>
+                                                    <p>Choose which day starts your financial month</p>
+                                                </div>
+                                                <div class="preference-control">
+                                                    <select class="form-control form-select" id="monthStart">
+                                                        <option value="1" selected>1st of the month</option>
+                                                        <option value="15">15th of the month</option>
+                                                        <option value="payday">Payday schedule</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="preference-item">
+                                                <div class="preference-info">
+                                                    <h4>Number Format</h4>
+                                                    <p>Choose how numbers are displayed</p>
+                                                </div>
+                                                <div class="preference-control">
+                                                    <select class="form-control form-select" id="numberFormat">
+                                                        <option value="1,234.56" selected>1,234.56 (US)</option>
+                                                        <option value="1.234,56">1.234,56 (EU)</option>
+                                                        <option value="1234.56">1234.56 (No separators)</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="preference-item">
+                                                <div class="preference-info">
+                                                    <h4>Auto-categorization</h4>
+                                                    <p>Automatically categorize new transactions</p>
+                                                </div>
+                                                <div class="preference-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="autoCategorization" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="preference-card">
+                                            <h3>Dashboard Widgets</h3>
+                                            <p class="text-muted">Select which widgets to display on your dashboard</p>
+                                            
+                                            <div class="widget-preferences">
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="widgetBalance" checked>
+                                                    <span>Total Balance</span>
+                                                </label>
+                                                
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="widgetIncome" checked>
+                                                    <span>Monthly Income</span>
+                                                </label>
+                                                
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="widgetExpenses" checked>
+                                                    <span>Monthly Expenses</span>
+                                                </label>
+                                                
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="widgetSavings" checked>
+                                                    <span>Savings Rate</span>
+                                                </label>
+                                                
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="widgetBudget" checked>
+                                                    <span>Budget Utilization</span>
+                                                </label>
+                                                
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="widgetNetWorth" checked>
+                                                    <span>Net Worth</span>
+                                                </label>
+                                                
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="widgetRecentTransactions" checked>
+                                                    <span>Recent Transactions</span>
+                                                </label>
+                                                
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="widgetExpenseChart" checked>
+                                                    <span>Expense Chart</span>
+                                                </label>
+                                                
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="widgetTrends">
+                                                    <span>Financial Trends</span>
+                                                </label>
+                                                
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="widgetGoals">
+                                                    <span>Goal Progress</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Notifications Tab -->
+                            <div class="tab-pane" id="notificationsTab">
+                                <div class="settings-section">
+                                    <h2>Notification Settings</h2>
+                                    <p class="section-description">Control how and when you receive notifications.</p>
+                                    
+                                    <div class="notification-settings">
+                                        <div class="notification-card">
+                                            <h3>Email Notifications</h3>
+                                            
+                                            <div class="notification-item">
+                                                <div class="notification-info">
+                                                    <h4>Weekly Summary</h4>
+                                                    <p>Receive a weekly summary of your finances every Monday</p>
+                                                </div>
+                                                <div class="notification-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="emailWeekly" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="notification-item">
+                                                <div class="notification-info">
+                                                    <h4>Monthly Reports</h4>
+                                                    <p>Receive detailed monthly financial reports</p>
+                                                </div>
+                                                <div class="notification-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="emailMonthly" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="notification-item">
+                                                <div class="notification-info">
+                                                    <h4>Budget Alerts</h4>
+                                                    <p>Get notified when you're approaching budget limits</p>
+                                                </div>
+                                                <div class="notification-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="emailBudgetAlerts" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="notification-item">
+                                                <div class="notification-info">
+                                                    <h4>Bill Reminders</h4>
+                                                    <p>Receive reminders for upcoming bills</p>
+                                                </div>
+                                                <div class="notification-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="emailBillReminders" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="notification-card">
+                                            <h3>Push Notifications</h3>
+                                            
+                                            <div class="notification-item">
+                                                <div class="notification-info">
+                                                    <h4>Large Transactions</h4>
+                                                    <p>Get notified for transactions over $500</p>
+                                                </div>
+                                                <div class="notification-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="pushLargeTransactions" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="notification-item">
+                                                <div class="notification-info">
+                                                    <h4>Goal Progress</h4>
+                                                    <p>Receive updates on your financial goals</p>
+                                                </div>
+                                                <div class="notification-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="pushGoalUpdates" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="notification-item">
+                                                <div class="notification-info">
+                                                    <h4>Account Syncing</h4>
+                                                    <p>Get notified when accounts are successfully synced</p>
+                                                </div>
+                                                <div class="notification-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="pushSyncNotifications">
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="notification-item">
+                                                <div class="notification-info">
+                                                    <h4>Security Alerts</h4>
+                                                    <p>Receive security alerts for suspicious activity</p>
+                                                </div>
+                                                <div class="notification-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="pushSecurityAlerts" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="notification-card">
+                                            <h3>Notification Preferences</h3>
+                                            
+                                            <div class="notification-item">
+                                                <div class="notification-info">
+                                                    <h4>Quiet Hours</h4>
+                                                    <p>Do not send notifications during these hours</p>
+                                                </div>
+                                                <div class="notification-control">
+                                                    <div class="time-range">
+                                                        <select class="form-control form-select form-control-sm" id="quietStart">
+                                                            <option value="22">10:00 PM</option>
+                                                            <option value="23">11:00 PM</option>
+                                                            <option value="0">12:00 AM</option>
+                                                        </select>
+                                                        <span>to</span>
+                                                        <select class="form-control form-select form-control-sm" id="quietEnd">
+                                                            <option value="6">6:00 AM</option>
+                                                            <option value="7" selected>7:00 AM</option>
+                                                            <option value="8">8:00 AM</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="notification-item">
+                                                <div class="notification-info">
+                                                    <h4>Sound Effects</h4>
+                                                    <p>Play sound for important notifications</p>
+                                                </div>
+                                                <div class="notification-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="notificationSounds" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="notification-item">
+                                                <div class="notification-info">
+                                                    <h4>Desktop Notifications</h4>
+                                                    <p>Show desktop notifications</p>
+                                                </div>
+                                                <div class="notification-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="desktopNotifications">
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="notification-test">
+                                        <h4>Test Notifications</h4>
+                                        <p>Send a test notification to verify your settings</p>
+                                        <button class="btn btn-secondary" onclick="sendTestNotification()">
+                                            <i class="fas fa-bell"></i> Send Test Notification
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Security Tab -->
+                            <div class="tab-pane" id="securityTab">
+                                <div class="settings-section">
+                                    <h2>Security Settings</h2>
+                                    <p class="section-description">Manage your account security and privacy settings.</p>
+                                    
+                                    <div class="security-settings">
+                                        <div class="security-card">
+                                            <h3>Password & Authentication</h3>
+                                            
+                                            <div class="security-item">
+                                                <div class="security-info">
+                                                    <h4>Change Password</h4>
+                                                    <p>Update your account password</p>
+                                                </div>
+                                                <div class="security-control">
+                                                    <button class="btn btn-secondary" onclick="changePassword()">
+                                                        Change Password
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="security-item">
+                                                <div class="security-info">
+                                                    <h4>Two-Factor Authentication</h4>
+                                                    <p>Add an extra layer of security to your account</p>
+                                                </div>
+                                                <div class="security-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="twoFactorAuth">
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="security-item">
+                                                <div class="security-info">
+                                                    <h4>Login Notifications</h4>
+                                                    <p>Get notified when someone logs into your account</p>
+                                                </div>
+                                                <div class="security-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="loginNotifications" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="security-item">
+                                                <div class="security-info">
+                                                    <h4>Session Timeout</h4>
+                                                    <p>Automatically log out after inactivity</p>
+                                                </div>
+                                                <div class="security-control">
+                                                    <select class="form-control form-select" id="sessionTimeout">
+                                                        <option value="15">15 minutes</option>
+                                                        <option value="30" selected>30 minutes</option>
+                                                        <option value="60">1 hour</option>
+                                                        <option value="never">Never</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="security-card">
+                                            <h3>Privacy Settings</h3>
+                                            
+                                            <div class="security-item">
+                                                <div class="security-info">
+                                                    <h4>Data Collection</h4>
+                                                    <p>Allow anonymous data collection to improve service</p>
+                                                </div>
+                                                <div class="security-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="dataCollection" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="security-item">
+                                                <div class="security-info">
+                                                    <h4>Personalized Ads</h4>
+                                                    <p>Show personalized advertisements</p>
+                                                </div>
+                                                <div class="security-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="personalizedAds">
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="security-item">
+                                                <div class="security-info">
+                                                    <h4>Share Analytics</h4>
+                                                    <p>Share anonymous usage analytics</p>
+                                                </div>
+                                                <div class="security-control">
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="shareAnalytics" checked>
+                                                        <span class="slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="security-card">
+                                            <h3>Connected Devices</h3>
+                                            <p class="text-muted">Devices currently logged into your account</p>
+                                            
+                                            <div class="devices-list">
+                                                <div class="device-item">
+                                                    <div class="device-info">
+                                                        <i class="fas fa-laptop"></i>
+                                                        <div>
+                                                            <strong>MacBook Pro</strong>
+                                                            <small>Chrome • Last active: Today, 10:30 AM</small>
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn-icon btn-sm" onclick="logoutDevice(this)">
+                                                        <i class="fas fa-sign-out-alt"></i>
+                                                    </button>
+                                                </div>
+                                                
+                                                <div class="device-item">
+                                                    <div class="device-info">
+                                                        <i class="fas fa-mobile-alt"></i>
+                                                        <div>
+                                                            <strong>iPhone 13</strong>
+                                                            <small>Safari • Last active: Yesterday, 8:15 PM</small>
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn-icon btn-sm" onclick="logoutDevice(this)">
+                                                        <i class="fas fa-sign-out-alt"></i>
+                                                    </button>
+                                                </div>
+                                                
+                                                <div class="device-item">
+                                                    <div class="device-info">
+                                                        <i class="fas fa-desktop"></i>
+                                                        <div>
+                                                            <strong>Windows PC</strong>
+                                                            <small>Firefox • Last active: Oct 15, 2:45 PM</small>
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn-icon btn-sm" onclick="logoutDevice(this)">
+                                                        <i class="fas fa-sign-out-alt"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <button class="btn btn-secondary btn-sm" onclick="logoutAllDevices()">
+                                                <i class="fas fa-sign-out-alt"></i> Log Out All Devices
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="security-actions">
+                                        <h4>Account Actions</h4>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-danger" onclick="deleteAccount()">
+                                                <i class="fas fa-trash"></i> Delete Account
+                                            </button>
+                                            <button class="btn btn-warning" onclick="exportData()">
+                                                <i class="fas fa-download"></i> Export All Data
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Categories Tab -->
+                            <div class="tab-pane" id="categoriesTab">
+                                <div class="settings-section">
+                                    <h2>Category Management</h2>
+                                    <p class="section-description">Manage your transaction categories and subcategories.</p>
+                                    
+                                    <div class="categories-management">
+                                        <div class="categories-header">
+                                            <h3>Expense Categories</h3>
+                                            <button class="btn btn-primary btn-sm" onclick="addCategory()">
+                                                <i class="fas fa-plus"></i> Add Category
+                                            </button>
+                                        </div>
+                                        
+                                        <div class="categories-list">
+                                            <div class="category-item">
+                                                <div class="category-display">
+                                                    <div class="category-icon" style="background-color: #4f46e5;">
+                                                        <i class="fas fa-home"></i>
+                                                    </div>
+                                                    <div class="category-details">
+                                                        <h4>Housing</h4>
+                                                        <p class="text-muted">Rent, Mortgage, Utilities</p>
+                                                        <span class="category-stats">Budget: $1,500 • 42 transactions</span>
+                                                    </div>
+                                                </div>
+                                                <div class="category-actions">
+                                                    <button class="btn-icon btn-sm" onclick="editCategory(this)" title="Edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-sm" onclick="deleteCategory(this)" title="Delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="category-item">
+                                                <div class="category-display">
+                                                    <div class="category-icon" style="background-color: #10b981;">
+                                                        <i class="fas fa-utensils"></i>
+                                                    </div>
+                                                    <div class="category-details">
+                                                        <h4>Food & Dining</h4>
+                                                        <p class="text-muted">Groceries, Restaurants, Coffee</p>
+                                                        <span class="category-stats">Budget: $600 • 28 transactions</span>
+                                                    </div>
+                                                </div>
+                                                <div class="category-actions">
+                                                    <button class="btn-icon btn-sm" onclick="editCategory(this)" title="Edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-sm" onclick="deleteCategory(this)" title="Delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="category-item">
+                                                <div class="category-display">
+                                                    <div class="category-icon" style="background-color: #f59e0b;">
+                                                        <i class="fas fa-car"></i>
+                                                    </div>
+                                                    <div class="category-details">
+                                                        <h4>Transportation</h4>
+                                                        <p class="text-muted">Gas, Parking, Public Transport</p>
+                                                        <span class="category-stats">Budget: $400 • 15 transactions</span>
+                                                    </div>
+                                                </div>
+                                                <div class="category-actions">
+                                                    <button class="btn-icon btn-sm" onclick="editCategory(this)" title="Edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-sm" onclick="deleteCategory(this)" title="Delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="category-item">
+                                                <div class="category-display">
+                                                    <div class="category-icon" style="background-color: #ef4444;">
+                                                        <i class="fas fa-film"></i>
+                                                    </div>
+                                                    <div class="category-details">
+                                                        <h4>Entertainment</h4>
+                                                        <p class="text-muted">Movies, Subscriptions, Hobbies</p>
+                                                        <span class="category-stats">Budget: $300 • 12 transactions</span>
+                                                    </div>
+                                                </div>
+                                                <div class="category-actions">
+                                                    <button class="btn-icon btn-sm" onclick="editCategory(this)" title="Edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-sm" onclick="deleteCategory(this)" title="Delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="category-item">
+                                                <div class="category-display">
+                                                    <div class="category-icon" style="background-color: #8b5cf6;">
+                                                        <i class="fas fa-shopping-bag"></i>
+                                                    </div>
+                                                    <div class="category-details">
+                                                        <h4>Shopping</h4>
+                                                        <p class="text-muted">Clothing, Electronics, Gifts</p>
+                                                        <span class="category-stats">Budget: $200 • 8 transactions</span>
+                                                    </div>
+                                                </div>
+                                                <div class="category-actions">
+                                                    <button class="btn-icon btn-sm" onclick="editCategory(this)" title="Edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn-icon btn-sm" onclick="deleteCategory(this)" title="Delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="categories-import">
+                                            <h3>Import Categories</h3>
+                                            <p>Import predefined category templates or create your own.</p>
+                                            <div class="import-options">
+                                                <button class="btn btn-secondary" onclick="importDefaultCategories()">
+                                                    <i class="fas fa-download"></i> Import Default Categories
+                                                </button>
+                                                <button class="btn btn-secondary" onclick="importCSVCategories()">
+                                                    <i class="fas fa-file-import"></i> Import from CSV
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="categories-rules">
+                                            <h3>Categorization Rules</h3>
+                                            <p>Set rules to automatically categorize transactions based on keywords.</p>
+                                            
+                                            <div class="rules-list">
+                                                <div class="rule-item">
+                                                    <div class="rule-content">
+                                                        <strong>Rule: </strong>
+                                                        <code>Description contains "amazon" or "walmart"</code>
+                                                        <span class="rule-action">→ Category: Shopping</span>
+                                                    </div>
+                                                    <button class="btn-icon btn-sm" onclick="deleteRule(this)">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                                
+                                                <div class="rule-item">
+                                                    <div class="rule-content">
+                                                        <strong>Rule: </strong>
+                                                        <code>Description contains "uber" or "lyft"</code>
+                                                        <span class="rule-action">→ Category: Transportation</span>
+                                                    </div>
+                                                    <button class="btn-icon btn-sm" onclick="deleteRule(this)">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <button class="btn btn-secondary btn-sm" onclick="addRule()">
+                                                <i class="fas fa-plus"></i> Add Rule
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Accounts Tab -->
+                            <div class="tab-pane" id="accountsTab">
+                                <div class="settings-section">
+                                    <h2>Account Management</h2>
+                                    <p class="section-description">Manage your connected bank accounts and credit cards.</p>
+                                    
+                                    <div class="accounts-management">
+                                        <div class="accounts-list">
+                                            <div class="account-card connected">
+                                                <div class="account-header">
+                                                    <div class="account-icon">
+                                                        <i class="fas fa-university"></i>
+                                                    </div>
+                                                    <div class="account-info">
+                                                        <h4>Chase Checking</h4>
+                                                        <p class="text-muted">****4582 • Last sync: 2 hours ago</p>
+                                                    </div>
+                                                    <div class="account-status">
+                                                        <span class="status-badge connected">Connected</span>
+                                                    </div>
+                                                </div>
+                                                <div class="account-actions">
+                                                    <button class="btn btn-secondary btn-sm" onclick="syncAccount(this)">
+                                                        <i class="fas fa-sync-alt"></i> Sync Now
+                                                    </button>
+                                                    <button class="btn btn-outline btn-sm" onclick="editAccount(this)">
+                                                        Edit
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="account-card connected">
+                                                <div class="account-header">
+                                                    <div class="account-icon">
+                                                        <i class="fas fa-credit-card"></i>
+                                                    </div>
+                                                    <div class="account-info">
+                                                        <h4>Chase Sapphire Credit Card</h4>
+                                                        <p class="text-muted">****7391 • Last sync: 1 day ago</p>
+                                                    </div>
+                                                    <div class="account-status">
+                                                        <span class="status-badge connected">Connected</span>
+                                                    </div>
+                                                </div>
+                                                <div class="account-actions">
+                                                    <button class="btn btn-secondary btn-sm" onclick="syncAccount(this)">
+                                                        <i class="fas fa-sync-alt"></i> Sync Now
+                                                    </button>
+                                                    <button class="btn btn-outline btn-sm" onclick="editAccount(this)">
+                                                        Edit
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="account-card connected">
+                                                <div class="account-header">
+                                                    <div class="account-icon">
+                                                        <i class="fas fa-piggy-bank"></i>
+                                                    </div>
+                                                    <div class="account-info">
+                                                        <h4>Savings Account</h4>
+                                                        <p class="text-muted">****9012 • Last sync: 3 days ago</p>
+                                                    </div>
+                                                    <div class="account-status">
+                                                        <span class="status-badge connected">Connected</span>
+                                                    </div>
+                                                </div>
+                                                <div class="account-actions">
+                                                    <button class="btn btn-secondary btn-sm" onclick="syncAccount(this)">
+                                                        <i class="fas fa-sync-alt"></i> Sync Now
+                                                    </button>
+                                                    <button class="btn btn-outline btn-sm" onclick="editAccount(this)">
+                                                        Edit
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="add-account-card">
+                                                <div class="add-account-content" onclick="addAccount()">
+                                                    <i class="fas fa-plus-circle"></i>
+                                                    <h4>Add New Account</h4>
+                                                    <p>Connect a bank account or credit card</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="account-settings">
+                                            <h3>Account Settings</h3>
+                                            
+                                            <div class="settings-group">
+                                                <div class="setting-item">
+                                                    <div class="setting-info">
+                                                        <h4>Auto-sync Frequency</h4>
+                                                        <p>How often to automatically sync your accounts</p>
+                                                    </div>
+                                                    <div class="setting-control">
+                                                        <select class="form-control form-select" id="syncFrequency">
+                                                            <option value="1">Every hour</option>
+                                                            <option value="6">Every 6 hours</option>
+                                                            <option value="24" selected>Daily</option>
+                                                            <option value="168">Weekly</option>
+                                                            <option value="manual">Manual only</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="setting-item">
+                                                    <div class="setting-info">
+                                                        <h4>Sync on Login</h4>
+                                                        <p>Automatically sync accounts when you log in</p>
+                                                    </div>
+                                                    <div class="setting-control">
+                                                        <label class="switch">
+                                                            <input type="checkbox" id="syncOnLogin" checked>
+                                                            <span class="slider"></span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="setting-item">
+                                                    <div class="setting-info">
+                                                        <h4>Include Pending Transactions</h4>
+                                                        <p>Show pending transactions in your balance</p>
+                                                    </div>
+                                                    <div class="setting-control">
+                                                        <label class="switch">
+                                                            <input type="checkbox" id="includePending" checked>
+                                                            <span class="slider"></span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="setting-item">
+                                                    <div class="setting-info">
+                                                        <h4>Archive Old Transactions</h4>
+                                                        <p>Automatically archive transactions older than</p>
+                                                    </div>
+                                                    <div class="setting-control">
+                                                        <select class="form-control form-select" id="archiveAge">
+                                                            <option value="90">3 months</option>
+                                                            <option value="180" selected>6 months</option>
+                                                            <option value="365">1 year</option>
+                                                            <option value="never">Never</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="supported-banks">
+                                            <h3>Supported Banks & Institutions</h3>
+                                            <div class="banks-grid">
+                                                <div class="bank-logo">
+                                                    <i class="fas fa-university"></i>
+                                                    <span>Chase</span>
+                                                </div>
+                                                <div class="bank-logo">
+                                                    <i class="fas fa-university"></i>
+                                                    <span>Bank of America</span>
+                                                </div>
+                                                <div class="bank-logo">
+                                                    <i class="fas fa-university"></i>
+                                                    <span>Wells Fargo</span>
+                                                </div>
+                                                <div class="bank-logo">
+                                                    <i class="fas fa-university"></i>
+                                                    <span>Citibank</span>
+                                                </div>
+                                                <div class="bank-logo">
+                                                    <i class="fab fa-paypal"></i>
+                                                    <span>PayPal</span>
+                                                </div>
+                                                <div class="bank-logo">
+                                                    <i class="fas fa-university"></i>
+                                                    <span>Capital One</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Data Management Tab -->
+                            <div class="tab-pane" id="dataTab">
+                                <div class="settings-section">
+                                    <h2>Data Management</h2>
+                                    <p class="section-description">Manage your financial data, backups, and privacy.</p>
+                                    
+                                    <div class="data-management">
+                                        <div class="data-card">
+                                            <h3>Data Storage</h3>
+                                            
+                                            <div class="storage-info">
+                                                <div class="storage-meter">
+                                                    <div class="meter-labels">
+                                                        <span>Storage Used</span>
+                                                        <span>245 MB / 1 GB</span>
+                                                    </div>
+                                                    <div class="meter-bar">
+                                                        <div class="meter-fill" style="width: 24.5%"></div>
+                                                    </div>
+                                                    <p class="text-muted">24.5% of your storage quota used</p>
+                                                </div>
+                                                
+                                                <div class="storage-breakdown">
+                                                    <div class="breakdown-item">
+                                                        <span>Transactions</span>
+                                                        <span>142 MB</span>
+                                                    </div>
+                                                    <div class="breakdown-item">
+                                                        <span>Attachments</span>
+                                                        <span>58 MB</span>
+                                                    </div>
+                                                    <div class="breakdown-item">
+                                                        <span>Backups</span>
+                                                        <span>45 MB</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="data-card">
+                                            <h3>Backup & Restore</h3>
+                                            
+                                            <div class="backup-options">
+                                                <div class="backup-item">
+                                                    <div class="backup-info">
+                                                        <h4>Automatic Backups</h4>
+                                                        <p>Automatically backup your data</p>
+                                                    </div>
+                                                    <div class="backup-control">
+                                                        <label class="switch">
+                                                            <input type="checkbox" id="autoBackup" checked>
+                                                            <span class="slider"></span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="backup-item">
+                                                    <div class="backup-info">
+                                                        <h4>Backup Frequency</h4>
+                                                        <p>How often to create automatic backups</p>
+                                                    </div>
+                                                    <div class="backup-control">
+                                                        <select class="form-control form-select" id="backupFrequency">
+                                                            <option value="daily">Daily</option>
+                                                            <option value="weekly" selected>Weekly</option>
+                                                            <option value="monthly">Monthly</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="backup-item">
+                                                    <div class="backup-info">
+                                                        <h4>Keep Backups For</h4>
+                                                        <p>How long to keep backup files</p>
+                                                    </div>
+                                                    <div class="backup-control">
+                                                        <select class="form-control form-select" id="backupRetention">
+                                                            <option value="30">30 days</option>
+                                                            <option value="90" selected>90 days</option>
+                                                            <option value="365">1 year</option>
+                                                            <option value="forever">Forever</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="backup-actions">
+                                                <button class="btn btn-secondary" onclick="createBackup()">
+                                                    <i class="fas fa-save"></i> Create Backup Now
+                                                </button>
+                                                <button class="btn btn-secondary" onclick="restoreBackup()">
+                                                    <i class="fas fa-history"></i> Restore from Backup
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="data-card">
+                                            <h3>Data Cleanup</h3>
+                                            <p class="text-muted">Clean up old data to free up storage space.</p>
+                                            
+                                            <div class="cleanup-options">
+                                                <div class="cleanup-item">
+                                                    <label class="checkbox-label">
+                                                        <input type="checkbox" id="cleanupOldTransactions">
+                                                        <span>Delete transactions older than 3 years</span>
+                                                        <small class="text-muted">~45 MB will be freed</small>
+                                                    </label>
+                                                </div>
+                                                
+                                                <div class="cleanup-item">
+                                                    <label class="checkbox-label">
+                                                        <input type="checkbox" id="cleanupOldBackups">
+                                                        <span>Delete backups older than 6 months</span>
+                                                        <small class="text-muted">~28 MB will be freed</small>
+                                                    </label>
+                                                </div>
+                                                
+                                                <div class="cleanup-item">
+                                                    <label class="checkbox-label">
+                                                        <input type="checkbox" id="cleanupDuplicates">
+                                                        <span>Remove duplicate transactions</span>
+                                                        <small class="text-muted">~12 MB will be freed</small>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <button class="btn btn-warning" onclick="cleanupData()">
+                                                <i class="fas fa-broom"></i> Clean Up Selected Data
+                                            </button>
+                                        </div>
+                                        
+                                        <div class="data-card danger">
+                                            <h3>Danger Zone</h3>
+                                            <p class="text-muted">These actions cannot be undone. Proceed with caution.</p>
+                                            
+                                            <div class="danger-actions">
+                                                <button class="btn btn-danger" onclick="deleteAllData()">
+                                                    <i class="fas fa-trash"></i> Delete All Financial Data
+                                                </button>
+                                                
+                                                <button class="btn btn-danger" onclick="resetEverything()">
+                                                    <i class="fas fa-redo"></i> Reset Everything
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Import/Export Tab -->
+                            <div class="tab-pane" id="import-exportTab">
+                                <div class="settings-section">
+                                    <h2>Import & Export</h2>
+                                    <p class="section-description">Import data from other services or export your data for backup.</p>
+                                    
+                                    <div class="import-export-settings">
+                                        <div class="import-section">
+                                            <h3>Import Data</h3>
+                                            
+                                            <div class="import-options">
+                                                <div class="import-option">
+                                                    <div class="option-icon">
+                                                        <i class="fas fa-file-csv"></i>
+                                                    </div>
+                                                    <div class="option-content">
+                                                        <h4>CSV Import</h4>
+                                                        <p>Import transactions from CSV files</p>
+                                                        <button class="btn btn-secondary btn-sm" onclick="importCSV()">
+                                                            Import CSV
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="import-option">
+                                                    <div class="option-icon">
+                                                        <i class="fas fa-exchange-alt"></i>
+                                                    </div>
+                                                    <div class="option-content">
+                                                        <h4>Bank Statement Import</h4>
+                                                        <p>Import from bank statement files (PDF, QFX, OFX)</p>
+                                                        <button class="btn btn-secondary btn-sm" onclick="importBankStatement()">
+                                                            Import Statement
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="import-option">
+                                                    <div class="option-icon">
+                                                        <i class="fas fa-sync-alt"></i>
+                                                    </div>
+                                                    <div class="option-content">
+                                                        <h4>Other Finance Apps</h4>
+                                                        <p>Import from Mint, YNAB, or other finance apps</p>
+                                                        <button class="btn btn-secondary btn-sm" onclick="importFromOtherApps()">
+                                                            Import from App
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="import-settings">
+                                                <h4>Import Settings</h4>
+                                                
+                                                <div class="setting-item">
+                                                    <label class="checkbox-label">
+                                                        <input type="checkbox" id="importSkipDuplicates" checked>
+                                                        <span>Skip duplicate transactions during import</span>
+                                                    </label>
+                                                </div>
+                                                
+                                                <div class="setting-item">
+                                                    <label class="checkbox-label">
+                                                        <input type="checkbox" id="importAutoCategorize" checked>
+                                                        <span>Auto-categorize imported transactions</span>
+                                                    </label>
+                                                </div>
+                                                
+                                                <div class="setting-item">
+                                                    <label class="checkbox-label">
+                                                        <input type="checkbox" id="importCreateCategories">
+                                                        <span>Create new categories if needed</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="export-section">
+                                            <h3>Export Data</h3>
+                                            
+                                            <div class="export-options">
+                                                <div class="export-option">
+                                                    <div class="option-icon">
+                                                        <i class="fas fa-file-csv"></i>
+                                                    </div>
+                                                    <div class="option-content">
+                                                        <h4>CSV Export</h4>
+                                                        <p>Export all transactions to CSV format</p>
+                                                        <button class="btn btn-secondary btn-sm" onclick="exportCSV()">
+                                                            Export CSV
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="export-option">
+                                                    <div class="option-icon">
+                                                        <i class="fas fa-file-excel"></i>
+                                                    </div>
+                                                    <div class="option-content">
+                                                        <h4>Excel Export</h4>
+                                                        <p>Export to Excel with formatting</p>
+                                                        <button class="btn btn-secondary btn-sm" onclick="exportExcel()">
+                                                            Export Excel
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="export-option">
+                                                    <div class="option-icon">
+                                                        <i class="fas fa-file-pdf"></i>
+                                                    </div>
+                                                    <div class="option-content">
+                                                        <h4>PDF Report</h4>
+                                                        <p>Generate a PDF financial report</p>
+                                                        <button class="btn btn-secondary btn-sm" onclick="exportPDF()">
+                                                            Export PDF
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="export-option">
+                                                    <div class="option-icon">
+                                                        <i class="fas fa-database"></i>
+                                                    </div>
+                                                    <div class="option-content">
+                                                        <h4>Full Backup</h4>
+                                                        <p>Create a complete backup of all data</p>
+                                                        <button class="btn btn-secondary btn-sm" onclick="exportBackup()">
+                                                            Create Backup
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="export-settings">
+                                                <h4>Export Settings</h4>
+                                                
+                                                <div class="setting-item">
+                                                    <label class="form-label">Date Range</label>
+                                                    <select class="form-control form-select" id="exportDateRange">
+                                                        <option value="all">All Time</option>
+                                                        <option value="year">Last Year</option>
+                                                        <option value="quarter">Last Quarter</option>
+                                                        <option value="month">Last Month</option>
+                                                        <option value="custom">Custom Range</option>
+                                                    </select>
+                                                </div>
+                                                
+                                                <div class="setting-item">
+                                                    <label class="form-label">Include</label>
+                                                    <div class="checkbox-group">
+                                                        <label class="checkbox-label">
+                                                            <input type="checkbox" id="exportTransactions" checked>
+                                                            <span>Transactions</span>
+                                                        </label>
+                                                        <label class="checkbox-label">
+                                                            <input type="checkbox" id="exportCategories" checked>
+                                                            <span>Categories</span>
+                                                        </label>
+                                                        <label class="checkbox-label">
+                                                            <input type="checkbox" id="exportBudgets" checked>
+                                                            <span>Budgets</span>
+                                                        </label>
+                                                        <label class="checkbox-label">
+                                                            <input type="checkbox" id="exportGoals">
+                                                            <span>Goals</span>
+                                                        </label>
+                                                        <label class="checkbox-label">
+                                                            <input type="checkbox" id="exportAccounts">
+                                                            <span>Accounts</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="import-history">
+                                        <h3>Import History</h3>
+                                        <div class="history-table">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th>Date</th>
+                                                        <th>File</th>
+                                                        <th>Type</th>
+                                                        <th>Records</th>
+                                                        <th>Status</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Oct 15, 2023</td>
+                                                        <td>chase_statement.csv</td>
+                                                        <td>CSV</td>
+                                                        <td>42</td>
+                                                        <td><span class="status-badge success">Success</span></td>
+                                                        <td>
+                                                            <button class="btn-icon btn-sm" onclick="downloadImport(this)">
+                                                                <i class="fas fa-download"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Oct 10, 2023</td>
+                                                        <td>mint_export.csv</td>
+                                                        <td>CSV</td>
+                                                        <td>156</td>
+                                                        <td><span class="status-badge success">Success</span></td>
+                                                        <td>
+                                                            <button class="btn-icon btn-sm" onclick="downloadImport(this)">
+                                                                <i class="fas fa-download"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Oct 5, 2023</td>
+                                                        <td>bank_statement.pdf</td>
+                                                        <td>PDF</td>
+                                                        <td>24</td>
+                                                        <td><span class="status-badge warning">Partial</span></td>
+                                                        <td>
+                                                            <button class="btn-icon btn-sm" onclick="downloadImport(this)">
+                                                                <i class="fas fa-download"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- API & Integrations Tab -->
+                            <div class="tab-pane" id="apiTab">
+                                <div class="settings-section">
+                                    <h2>API & Integrations</h2>
+                                    <p class="section-description">Connect with other services and manage API access.</p>
+                                    
+                                    <div class="api-settings">
+                                        <div class="api-card">
+                                            <h3>API Access</h3>
+                                            
+                                            <div class="api-key">
+                                                <div class="key-info">
+                                                    <h4>Your API Key</h4>
+                                                    <p class="text-muted">Use this key to authenticate API requests</p>
+                                                </div>
+                                                <div class="key-value">
+                                                    <code id="apiKey">sk_live_51Hx••••••••••••••••••••••••</code>
+                                                    <button class="btn-icon btn-sm" onclick="copyAPIKey()">
+                                                        <i class="fas fa-copy"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="api-actions">
+                                                <button class="btn btn-secondary" onclick="regenerateAPIKey()">
+                                                    <i class="fas fa-redo"></i> Regenerate Key
+                                                </button>
+                                                <button class="btn btn-secondary" onclick="viewAPIDocs()">
+                                                    <i class="fas fa-book"></i> View API Docs
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="integrations-card">
+                                            <h3>Connected Integrations</h3>
+                                            
+                                            <div class="integrations-list">
+                                                <div class="integration-item">
+                                                    <div class="integration-icon">
+                                                        <i class="fab fa-google"></i>
+                                                    </div>
+                                                    <div class="integration-info">
+                                                        <h4>Google Sheets</h4>
+                                                        <p class="text-muted">Sync data with Google Sheets</p>
+                                                    </div>
+                                                    <div class="integration-status">
+                                                        <span class="status-badge connected">Connected</span>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="integration-item">
+                                                    <div class="integration-icon">
+                                                        <i class="fas fa-chart-line"></i>
+                                                    </div>
+                                                    <div class="integration-info">
+                                                        <h4>QuickBooks</h4>
+                                                        <p class="text-muted">Accounting integration</p>
+                                                    </div>
+                                                    <div class="integration-status">
+                                                        <span class="status-badge disconnected">Disconnected</span>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="integration-item">
+                                                    <div class="integration-icon">
+                                                        <i class="fas fa-money-bill-wave"></i>
+                                                    </div>
+                                                    <div class="integration-info">
+                                                        <h4>Stripe</h4>
+                                                        <p class="text-muted">Payment processing</p>
+                                                    </div>
+                                                    <div class="integration-status">
+                                                        <span class="status-badge connected">Connected</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="available-integrations">
+                                                <h4>Available Integrations</h4>
+                                                <div class="integrations-grid">
+                                                    <div class="integration-option" onclick="connectIntegration('slack')">
+                                                        <i class="fab fa-slack"></i>
+                                                        <span>Slack</span>
+                                                    </div>
+                                                    <div class="integration-option" onclick="connectIntegration('trello')">
+                                                        <i class="fab fa-trello"></i>
+                                                        <span>Trello</span>
+                                                    </div>
+                                                    <div class="integration-option" onclick="connectIntegration('asana')">
+                                                        <i class="fas fa-tasks"></i>
+                                                        <span>Asana</span>
+                                                    </div>
+                                                    <div class="integration-option" onclick="connectIntegration('dropbox')">
+                                                        <i class="fas fa-cloud"></i>
+                                                        <span>Dropbox</span>
+                                                    </div>
+                                                    <div class="integration-option" onclick="connectIntegration('onedrive')">
+                                                        <i class="fas fa-cloud"></i>
+                                                        <span>OneDrive</span>
+                                                    </div>
+                                                    <div class="integration-option" onclick="connectIntegration('email')">
+                                                        <i class="fas fa-envelope"></i>
+                                                        <span>Email</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="webhooks-card">
+                                            <h3>Webhooks</h3>
+                                            <p class="text-muted">Configure webhooks to receive real-time updates.</p>
+                                            
+                                            <div class="webhooks-list">
+                                                <div class="webhook-item">
+                                                    <div class="webhook-info">
+                                                        <h4>Transaction Created</h4>
+                                                        <p class="text-muted">https://your-app.com/webhooks/transactions</p>
+                                                    </div>
+                                                    <div class="webhook-status">
+                                                        <span class="status-badge active">Active</span>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="webhook-item">
+                                                    <div class="webhook-info">
+                                                        <h4>Budget Exceeded</h4>
+                                                        <p class="text-muted">https://your-app.com/webhooks/budgets</p>
+                                                    </div>
+                                                    <div class="webhook-status">
+                                                        <span class="status-badge inactive">Inactive</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <button class="btn btn-primary" onclick="addWebhook()">
+                                                <i class="fas fa-plus"></i> Add Webhook
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- About Tab -->
+                            <div class="tab-pane" id="aboutTab">
+                                <div class="settings-section">
+                                    <h2>About Finance Dashboard</h2>
+                                    <p class="section-description">Information about your application and account.</p>
+                                    
+                                    <div class="about-info">
+                                        <div class="app-card">
+                                            <div class="app-icon">
+                                                <i class="fas fa-chart-line"></i>
+                                            </div>
+                                            <div class="app-details">
+                                                <h3>Finance Dashboard</h3>
+                                                <p class="version">Version 2.1.0</p>
+                                                <p class="build">Build #20231020</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="about-sections">
+                                            <div class="about-section">
+                                                <h4>Account Information</h4>
+                                                <div class="info-grid">
+                                                    <div class="info-item">
+                                                        <span class="info-label">Account ID</span>
+                                                        <span class="info-value">ACC-7890-1234-5678</span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">Plan</span>
+                                                        <span class="info-value">Premium</span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">Billing Cycle</span>
+                                                        <span class="info-value">Monthly</span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">Renewal Date</span>
+                                                        <span class="info-value">Nov 15, 2023</span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">Storage Used</span>
+                                                        <span class="info-value">245 MB / 1 GB</span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">Member Since</span>
+                                                        <span class="info-value">October 15, 2022</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="about-section">
+                                                <h4>System Information</h4>
+                                                <div class="info-grid">
+                                                    <div class="info-item">
+                                                        <span class="info-label">Browser</span>
+                                                        <span class="info-value" id="browserInfo"></span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">Screen Resolution</span>
+                                                        <span class="info-value" id="screenResolution"></span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">Local Storage</span>
+                                                        <span class="info-value" id="localStorageInfo"></span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">Timezone</span>
+                                                        <span class="info-value" id="timezoneInfo"></span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">Online Status</span>
+                                                        <span class="info-value" id="onlineStatus"></span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="info-label">Last Updated</span>
+                                                        <span class="info-value">October 20, 2023</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="legal-section">
+                                            <h4>Legal & Policies</h4>
+                                            <div class="legal-links">
+                                                <a href="#" class="legal-link">Terms of Service</a>
+                                                <a href="#" class="legal-link">Privacy Policy</a>
+                                                <a href="#" class="legal-link">Cookie Policy</a>
+                                                <a href="#" class="legal-link">Data Processing Agreement</a>
+                                                <a href="#" class="legal-link">Acceptable Use Policy</a>
+                                                <a href="#" class="legal-link">GDPR Compliance</a>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="support-section">
+                                            <h4>Support & Resources</h4>
+                                            <div class="support-options">
+                                                <button class="btn btn-secondary" onclick="openHelpCenter()">
+                                                    <i class="fas fa-question-circle"></i> Help Center
+                                                </button>
+                                                <button class="btn btn-secondary" onclick="contactSupport()">
+                                                    <i class="fas fa-envelope"></i> Contact Support
+                                                </button>
+                                                <button class="btn btn-secondary" onclick="checkForUpdates()">
+                                                    <i class="fas fa-sync-alt"></i> Check for Updates
+                                                </button>
+                                                <button class="btn btn-secondary" onclick="viewChangelog()">
+                                                    <i class="fas fa-history"></i> View Changelog
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="feedback-section">
+                                            <h4>Feedback</h4>
+                                            <p>We'd love to hear your feedback to improve Finance Dashboard.</p>
+                                            <div class="feedback-actions">
+                                                <button class="btn btn-primary" onclick="submitFeedback()">
+                                                    <i class="fas fa-comment"></i> Submit Feedback
+                                                </button>
+                                                <button class="btn btn-secondary" onclick="rateApp()">
+                                                    <i class="fas fa-star"></i> Rate the App
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>FinanceDash</span>
+                    </div>
+                    <p class="footer-description">
+                        Comprehensive financial settings and customization. Configure your dashboard exactly how you want it.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Settings Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="switchSettingsTab('profile')">Profile Settings</a></li>
+                        <li><a href="#" onclick="switchSettingsTab('preferences')">Preferences</a></li>
+                        <li><a href="#" onclick="switchSettingsTab('security')">Security</a></li>
+                        <li><a href="#" onclick="switchSettingsTab('accounts')">Accounts</a></li>
+                        <li><a href="#" onclick="switchSettingsTab('data')">Data Management</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openHelpCenter()">Help Center</a></li>
+                        <li><a href="#" onclick="contactSupport()">Contact Support</a></li>
+                        <li><a href="#" onclick="viewChangelog()">Changelog</a></li>
+                        <li><a href="#" onclick="submitFeedback()">Submit Feedback</a></li>
+                        <li><a href="#" onclick="rateApp()">Rate App</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">GDPR Compliance</a></li>
+                        <li><a href="#">Data Processing Agreement</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 FinanceDash. All rights reserved. | Version 2.1.0 | Complete control over your financial dashboard</p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+        });
+
+        // Global variables
+        let currentSettingsTab = 'profile';
+        let unsavedChanges = false;
+
+        // Initialize page
+        function initializePage() {
+            // Setup navigation
+            setupNavigation();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Load settings data
+            loadSettingsData();
+            
+            // Update system info
+            updateSystemInfo();
+        }
+
+        // Setup navigation
+        function setupNavigation() {
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const sidebar = document.querySelector('.sidebar');
+            
+            if (mobileMenuToggle && sidebar) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                if (window.innerWidth <= 992 && sidebar && sidebar.classList.contains('active')) {
+                    if (!sidebar.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+            
+            // User menu toggle
+            const userMenuContainer = document.getElementById('user-menu-container');
+            const topbarUser = document.querySelector('.topbar-user');
+            
+            if (topbarUser && userMenuContainer) {
+                topbarUser.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                    userMenuContainer.style.display = 
+                        userMenuContainer.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+            
+            // Close user menu when clicking outside
+            document.addEventListener('click', function() {
+                if (userMenuContainer) {
+                    userMenuContainer.style.display = 'none';
+                }
+            });
+            
+            // Close user menu when clicking inside
+            if (userMenuContainer) {
+                userMenuContainer.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                });
+            }
+            
+            // Tab links
+            document.querySelectorAll('.tab-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    switchSettingsTab(this.getAttribute('data-tab'));
+                });
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Theme options
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const theme = this.getAttribute('data-theme');
+                    setTheme(theme);
+                });
+            });
+            
+            // Form inputs - track changes
+            document.querySelectorAll('input, select, textarea').forEach(input => {
+                input.addEventListener('change', () => {
+                    unsavedChanges = true;
+                });
+            });
+            
+            // Avatar upload
+            const avatarUpload = document.getElementById('avatarUpload');
+            if (avatarUpload) {
+                avatarUpload.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            document.getElementById('avatarPreview').src = e.target.result;
+                            unsavedChanges = true;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+            
+            // Before leaving page
+            window.addEventListener('beforeunload', (e) => {
+                if (unsavedChanges) {
+                    e.preventDefault();
+                    e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
+                }
+            });
+        }
+
+        // Switch settings tab
+        function switchSettingsTab(tab) {
+            currentSettingsTab = tab;
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+            
+            // Add active class to clicked tab
+            const activeLink = document.querySelector(`.tab-link[data-tab="${tab}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // Show corresponding content
+            const tabContent = document.getElementById(`${tab}Tab`);
+            if (tabContent) {
+                tabContent.classList.add('active');
+            }
+        }
+
+        // Load settings data from localStorage
+        function loadSettingsData() {
+            // Load theme preference
+            const savedTheme = localStorage.getItem('finance-theme') || 'light';
+            setTheme(savedTheme);
+            
+            // Load other preferences from localStorage
+            const preferences = JSON.parse(localStorage.getItem('finance-preferences')) || {};
+            
+            // Set checkbox states
+            const checkboxes = ['chartAnimations', 'compactMode', 'autoCategorization', 
+                              'emailWeekly', 'emailMonthly', 'emailBudgetAlerts', 'emailBillReminders',
+                              'pushLargeTransactions', 'pushGoalUpdates', 'pushSyncNotifications',
+                              'pushSecurityAlerts', 'notificationSounds', 'desktopNotifications',
+                              'twoFactorAuth', 'loginNotifications', 'dataCollection',
+                              'personalizedAds', 'shareAnalytics', 'syncOnLogin', 'includePending',
+                              'autoBackup', 'importSkipDuplicates', 'importAutoCategorize', 'importCreateCategories'];
+            
+            checkboxes.forEach(id => {
+                const checkbox = document.getElementById(id);
+                if (checkbox) {
+                    checkbox.checked = preferences[id] !== undefined ? preferences[id] : checkbox.checked;
+                }
+            });
+            
+            // Set select values
+            const selects = ['defaultView', 'weekStart', 'monthStart', 'numberFormat',
+                           'syncFrequency', 'sessionTimeout', 'archiveAge',
+                           'backupFrequency', 'backupRetention', 'exportDateRange'];
+            
+            selects.forEach(id => {
+                const select = document.getElementById(id);
+                if (select && preferences[id]) {
+                    select.value = preferences[id];
+                }
+            });
+            
+            // Set widget preferences
+            const widgets = ['widgetBalance', 'widgetIncome', 'widgetExpenses', 'widgetSavings',
+                           'widgetBudget', 'widgetNetWorth', 'widgetRecentTransactions',
+                           'widgetExpenseChart', 'widgetTrends', 'widgetGoals'];
+            
+            widgets.forEach(id => {
+                const checkbox = document.getElementById(id);
+                if (checkbox) {
+                    checkbox.checked = preferences[id] !== undefined ? preferences[id] : checkbox.checked;
+                }
+            });
+            
+            // Set time range for quiet hours
+            if (preferences.quietStart) {
+                document.getElementById('quietStart').value = preferences.quietStart;
+            }
+            if (preferences.quietEnd) {
+                document.getElementById('quietEnd').value = preferences.quietEnd;
+            }
+            
+            // Set profile data
+            const profile = JSON.parse(localStorage.getItem('finance-profile')) || {};
+            const profileFields = ['firstName', 'lastName', 'email', 'phone', 'dob', 'country', 'timezone', 'currency'];
+            
+            profileFields.forEach(field => {
+                const input = document.getElementById(field);
+                if (input && profile[field]) {
+                    input.value = profile[field];
+                }
+            });
+        }
+
+        // Set theme
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('finance-theme', theme);
+            
+            // Update theme buttons
+            document.querySelectorAll('.theme-option').forEach(option => {
+                if (option.getAttribute('data-theme') === theme) {
+                    option.classList.add('active');
+                } else {
+                    option.classList.remove('active');
+                }
+            });
+            
+            unsavedChanges = true;
+        }
+
+        // Update system information
+        function updateSystemInfo() {
+            // Browser info
+            const browserInfo = document.getElementById('browserInfo');
+            if (browserInfo) {
+                browserInfo.textContent = navigator.userAgent.split(') ')[0] + ')';
+            }
+            
+            // Screen resolution
+            const screenResolution = document.getElementById('screenResolution');
+            if (screenResolution) {
+                screenResolution.textContent = `${window.screen.width} × ${window.screen.height}`;
+            }
+            
+            // Local storage info
+            const localStorageInfo = document.getElementById('localStorageInfo');
+            if (localStorageInfo) {
+                let used = 0;
+                for (let key in localStorage) {
+                    if (localStorage.hasOwnProperty(key)) {
+                        used += localStorage[key].length * 2;
+                    }
+                }
+                localStorageInfo.textContent = `${Math.round(used / 1024)} KB used`;
+            }
+            
+            // Timezone
+            const timezoneInfo = document.getElementById('timezoneInfo');
+            if (timezoneInfo) {
+                timezoneInfo.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            }
+            
+            // Online status
+            const onlineStatus = document.getElementById('onlineStatus');
+            if (onlineStatus) {
+                onlineStatus.textContent = navigator.onLine ? 'Online' : 'Offline';
+                onlineStatus.className = navigator.onLine ? 'text-success' : 'text-danger';
+            }
+        }
+
+        // Save settings
+        function saveSettings() {
+            const preferences = {};
+            
+            // Collect checkbox values
+            const checkboxes = ['chartAnimations', 'compactMode', 'autoCategorization', 
+                              'emailWeekly', 'emailMonthly', 'emailBudgetAlerts', 'emailBillReminders',
+                              'pushLargeTransactions', 'pushGoalUpdates', 'pushSyncNotifications',
+                              'pushSecurityAlerts', 'notificationSounds', 'desktopNotifications',
+                              'twoFactorAuth', 'loginNotifications', 'dataCollection',
+                              'personalizedAds', 'shareAnalytics', 'syncOnLogin', 'includePending',
+                              'autoBackup', 'importSkipDuplicates', 'importAutoCategorize', 'importCreateCategories'];
+            
+            checkboxes.forEach(id => {
+                const checkbox = document.getElementById(id);
+                if (checkbox) {
+                    preferences[id] = checkbox.checked;
+                }
+            });
+            
+            // Collect select values
+            const selects = ['defaultView', 'weekStart', 'monthStart', 'numberFormat',
+                           'syncFrequency', 'sessionTimeout', 'archiveAge',
+                           'backupFrequency', 'backupRetention', 'exportDateRange'];
+            
+            selects.forEach(id => {
+                const select = document.getElementById(id);
+                if (select) {
+                    preferences[id] = select.value;
+                }
+            });
+            
+            // Collect widget preferences
+            const widgets = ['widgetBalance', 'widgetIncome', 'widgetExpenses', 'widgetSavings',
+                           'widgetBudget', 'widgetNetWorth', 'widgetRecentTransactions',
+                           'widgetExpenseChart', 'widgetTrends', 'widgetGoals'];
+            
+            widgets.forEach(id => {
+                const checkbox = document.getElementById(id);
+                if (checkbox) {
+                    preferences[id] = checkbox.checked;
+                }
+            });
+            
+            // Collect time range for quiet hours
+            preferences.quietStart = document.getElementById('quietStart').value;
+            preferences.quietEnd = document.getElementById('quietEnd').value;
+            
+            // Save to localStorage
+            localStorage.setItem('finance-preferences', JSON.stringify(preferences));
+            
+            // Save profile data
+            const profile = {};
+            const profileFields = ['firstName', 'lastName', 'email', 'phone', 'dob', 'country', 'timezone', 'currency'];
+            
+            profileFields.forEach(field => {
+                const input = document.getElementById(field);
+                if (input) {
+                    profile[field] = input.value;
+                }
+            });
+            
+            localStorage.setItem('finance-profile', JSON.stringify(profile));
+            
+            unsavedChanges = false;
+            showNotification('Settings saved successfully', 'success');
+            
+            // Apply some settings immediately
+            applySettings(preferences);
+        }
+
+        // Apply settings immediately
+        function applySettings(preferences) {
+            // Apply compact mode
+            if (preferences.compactMode) {
+                document.body.classList.add('compact-mode');
+            } else {
+                document.body.classList.remove('compact-mode');
+            }
+            
+            // Apply currency
+            if (preferences.currency) {
+                console.log('Currency updated to:', preferences.currency);
+            }
+        }
+
+        // Reset settings to defaults
+        function resetSettings() {
+            if (confirm('Are you sure you want to reset all settings to defaults?')) {
+                localStorage.removeItem('finance-preferences');
+                localStorage.removeItem('finance-profile');
+                loadSettingsData();
+                unsavedChanges = false;
+                showNotification('Settings reset to defaults', 'info');
+            }
+        }
+
+        // Update profile
+        function updateProfile() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            
+            if (!firstName || !lastName || !email) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            saveSettings();
+            showNotification('Profile updated successfully', 'success');
+        }
+
+        // Change avatar
+        function changeAvatar() {
+            document.getElementById('avatarUpload').click();
+        }
+
+        function removeAvatar() {
+            document.getElementById('avatarPreview').src = 'https://ui-avatars.com/api/?name=John+Doe&background=3b82f6&color=fff&size=120';
+            unsavedChanges = true;
+        }
+
+        // Send test notification
+        function sendTestNotification() {
+            showNotification('This is a test notification', 'info');
+        }
+
+        // Change password
+        function changePassword() {
+            const newPassword = prompt('Enter new password:');
+            if (newPassword && newPassword.length >= 8) {
+                showNotification('Password changed successfully', 'success');
+            } else if (newPassword) {
+                showNotification('Password must be at least 8 characters', 'error');
+            }
+        }
+
+        // Logout device
+        function logoutDevice(button) {
+            const deviceItem = button.closest('.device-item');
+            if (deviceItem && confirm('Log out this device?')) {
+                deviceItem.remove();
+                showNotification('Device logged out', 'info');
+            }
+        }
+
+        function logoutAllDevices() {
+            if (confirm('Log out all devices except this one?')) {
+                document.querySelectorAll('.device-item').forEach(item => item.remove());
+                showNotification('All other devices logged out', 'info');
+            }
+        }
+
+        // Delete account
+        function deleteAccount() {
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                showNotification('Account deletion requested. Please check your email to confirm.', 'warning');
+            }
+        }
+
+        // Export data
+        function exportData() {
+            showNotification('Exporting all data...', 'info');
+        }
+
+        // Add category
+        function addCategory() {
+            showNotification('Add category feature would open here', 'info');
+        }
+
+        function editCategory(button) {
+            showNotification('Edit category feature would open here', 'info');
+        }
+
+        function deleteCategory(button) {
+            const categoryItem = button.closest('.category-item');
+            if (confirm('Delete this category? Existing transactions will be moved to "Other".')) {
+                categoryItem.remove();
+                showNotification('Category deleted', 'info');
+            }
+        }
+
+        function importDefaultCategories() {
+            showNotification('Default categories imported', 'success');
+        }
+
+        function importCSVCategories() {
+            showNotification('Import CSV categories feature would open here', 'info');
+        }
+
+        function deleteRule(button) {
+            const ruleItem = button.closest('.rule-item');
+            if (ruleItem) {
+                ruleItem.remove();
+                showNotification('Rule deleted', 'info');
+            }
+        }
+
+        function addRule() {
+            showNotification('Add rule feature would open here', 'info');
+        }
+
+        // Account management
+        function addAccount() {
+            showNotification('Add account feature would open here', 'info');
+        }
+
+        function syncAccount(button) {
+            const accountCard = button.closest('.account-card');
+            const syncBtn = accountCard.querySelector('.btn');
+            const originalText = syncBtn.innerHTML;
+            
+            // Show loading state
+            syncBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Syncing...';
+            syncBtn.disabled = true;
+            
+            // Simulate sync
+            setTimeout(() => {
+                syncBtn.innerHTML = originalText;
+                syncBtn.disabled = false;
+                showNotification('Account synced successfully', 'success');
+            }, 2000);
+        }
+
+        function editAccount(button) {
+            showNotification('Edit account feature would open here', 'info');
+        }
+
+        // Data management
+        function createBackup() {
+            showNotification('Creating backup...', 'info');
+        }
+
+        function restoreBackup() {
+            showNotification('Restore from backup feature would open here', 'info');
+        }
+
+        function cleanupData() {
+            if (confirm('Clean up selected data? This action cannot be undone.')) {
+                showNotification('Data cleanup completed', 'success');
+            }
+        }
+
+        function deleteAllData() {
+            if (confirm('Delete ALL financial data? This action cannot be undone.')) {
+                showNotification('All data deleted', 'error');
+            }
+        }
+
+        function resetEverything() {
+            if (confirm('Reset everything to factory settings? This will delete all data and settings.')) {
+                localStorage.clear();
+                showNotification('Everything has been reset', 'warning');
+                setTimeout(() => {
+                    window.location.reload();
+                }, 2000);
+            }
+        }
+
+        // Import/Export functions
+        function importCSV() {
+            showNotification('Import CSV feature would open here', 'info');
+        }
+
+        function importBankStatement() {
+            showNotification('Import bank statement feature would open here', 'info');
+        }
+
+        function importFromOtherApps() {
+            showNotification('Import from other apps feature would open here', 'info');
+        }
+
+        function exportCSV() {
+            showNotification('Exporting CSV...', 'info');
+        }
+
+        function exportExcel() {
+            showNotification('Exporting Excel file...', 'info');
+        }
+
+        function exportPDF() {
+            showNotification('Generating PDF report...', 'info');
+        }
+
+        function exportBackup() {
+            showNotification('Creating full backup...', 'info');
+        }
+
+        // API & Integrations
+        function copyAPIKey() {
+            const apiKey = document.getElementById('apiKey').textContent;
+            navigator.clipboard.writeText(apiKey).then(() => {
+                showNotification('API key copied to clipboard', 'success');
+            });
+        }
+
+        function regenerateAPIKey() {
+            if (confirm('Regenerate API key? Existing integrations using this key will stop working.')) {
+                showNotification('API key regenerated', 'success');
+            }
+        }
+
+        function viewAPIDocs() {
+            window.open('https://api.example.com/docs', '_blank');
+        }
+
+        function connectIntegration(service) {
+            showNotification(`Connecting ${service} integration...`, 'info');
+        }
+
+        function addWebhook() {
+            showNotification('Add webhook feature would open here', 'info');
+        }
+
+        function downloadImport(button) {
+            showNotification('Downloading import file...', 'info');
+        }
+
+        // About section functions
+        function openHelpCenter() {
+            window.open('https://help.example.com', '_blank');
+        }
+
+        function contactSupport() {
+            window.location.href = 'mailto:support@example.com';
+        }
+
+        function checkForUpdates() {
+            showNotification('Checking for updates...', 'info');
+            setTimeout(() => {
+                showNotification('You are running the latest version', 'info');
+            }, 1500);
+        }
+
+        function viewChangelog() {
+            window.open('https://changelog.example.com', '_blank');
+        }
+
+        function submitFeedback() {
+            showNotification('Feedback feature would open here', 'info');
+        }
+
+        function rateApp() {
+            window.open('https://apps.example.com/rate', '_blank');
+        }
+
+        // Export settings
+        function exportSettings() {
+            showNotification('Exporting settings...', 'info');
+        }
+
+        // Toggle user menu
+        function toggleUserMenu() {
+            const userMenuContainer = document.getElementById('user-menu-container');
+            if (userMenuContainer) {
+                userMenuContainer.style.display = 
+                    userMenuContainer.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        // Toggle notifications
+        function toggleNotifications() {
+            showNotification('Notifications feature coming soon!', 'info');
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showNotification('Logging out...', 'info');
+                setTimeout(() => {
+                    showNotification('Logged out successfully!', 'success');
+                }, 1000);
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            if (!container) return;
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-icon">
+                    <i class="fas ${
+                        type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        type === 'warning' ? 'fa-exclamation-triangle' : 
+                        'fa-info-circle'
+                    }"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">${type.charAt(0).toUpperCase() + type.slice(1)}</div>
+                    <div class="notification-message">${message}</div>
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

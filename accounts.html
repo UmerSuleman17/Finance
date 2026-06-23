@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard - Accounts</title>
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style/accounts.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div id="sidebar-container">
+            <div class="sidebar">
+                <!-- Sidebar Header -->
+                <div class="sidebar-header">
+                    <a href="index.html" class="sidebar-logo">
+                        <div class="sidebar-logo-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>FinanceDash</span>
+                    </a>
+                </div>
+
+                <!-- Sidebar Navigation -->
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-menu-item">
+                            <a href="index.html" class="sidebar-menu-link">
+                                <i class="fas fa-home sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="transaction.html" class="sidebar-menu-link">
+                                <i class="fas fa-exchange-alt sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Transactions</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="budget.html" class="sidebar-menu-link">
+                                <i class="fas fa-wallet sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Budget</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="categories.html" class="sidebar-menu-link">
+                                <i class="fas fa-tags sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Categories</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="goals.html" class="sidebar-menu-link">
+                                <i class="fas fa-bullseye sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Goals</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="accounts.html" class="sidebar-menu-link active">
+                                <i class="fas fa-credit-card sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Accounts</span>
+                                <span class="sidebar-menu-badge">2</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="reports.html" class="sidebar-menu-link">
+                                <i class="fas fa-chart-bar sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Reports</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="settings.html" class="sidebar-menu-link">
+                                <i class="fas fa-cog sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Sidebar Footer -->
+                <div class="sidebar-footer">
+                    <div class="sidebar-user">
+                        <div class="sidebar-user-avatar">JD</div>
+                        <div class="sidebar-user-info">
+                            <div class="sidebar-user-name">John Doe</div>
+                            <div class="sidebar-user-role">Premium User</div>
+                        </div>
+                        <button class="sidebar-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Topbar -->
+        <div id="topbar-container">
+            <div class="topbar">
+                <!-- Left Section -->
+                <div class="topbar-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <div class="topbar-search">
+                        <i class="fas fa-search topbar-search-icon"></i>
+                        <input type="text" class="topbar-search-input" placeholder="Search accounts...">
+                    </div>
+                </div>
+
+                <!-- Right Section -->
+                <div class="topbar-right">
+                    <!-- Quick Action Buttons -->
+                    <button class="topbar-icon-button" onclick="createAccount()" title="Add Account">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    
+                    <button class="topbar-icon-button" onclick="exportAccounts()" title="Export Accounts">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    
+                    <!-- Notifications -->
+                    <button class="topbar-icon-button" onclick="toggleNotifications()" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="topbar-icon-badge">2</span>
+                    </button>
+                    
+                    <!-- User Menu -->
+                    <div class="topbar-user" onclick="toggleUserMenu()">
+                        <div class="topbar-user-avatar">JD</div>
+                        <div class="topbar-user-info">
+                            <div class="topbar-user-name">John Doe</div>
+                            <div class="topbar-user-role">Premium User</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- User Menu Dropdown -->
+        <div id="user-menu-container">
+            <div class="user-menu-header">
+                <h4>Account Settings</h4>
+            </div>
+            <div class="user-menu-items">
+                <a href="profile.html" class="user-menu-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="settings.html" class="user-menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="help.html" class="user-menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Support</span>
+                </a>
+                <div class="user-menu-divider"></div>
+                <button class="user-menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <main class="content-area page-load">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Accounts Management</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="exportAccounts()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn btn-primary" onclick="createAccount()">
+                            <i class="fas fa-plus"></i> Add Account
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Accounts Overview -->
+                <div class="accounts-overview">
+                    <div class="overview-card checking">
+                        <div class="overview-card-header">
+                            <h3 class="overview-card-title">Checking Accounts</h3>
+                            <div class="overview-card-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                        </div>
+                        <div class="overview-card-value">$12,450.75</div>
+                        <p class="overview-card-subtext">2 checking accounts</p>
+                        <div class="overview-card-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>$450 increase this month</span>
+                        </div>
+                    </div>
+                    
+                    <div class="overview-card savings">
+                        <div class="overview-card-header">
+                            <h3 class="overview-card-title">Savings Accounts</h3>
+                            <div class="overview-card-icon">
+                                <i class="fas fa-piggy-bank"></i>
+                            </div>
+                        </div>
+                        <div class="overview-card-value">$28,500.25</div>
+                        <p class="overview-card-subtext">3 savings accounts</p>
+                        <div class="overview-card-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>$1,200 increase this month</span>
+                        </div>
+                    </div>
+                    
+                    <div class="overview-card credit">
+                        <div class="overview-card-header">
+                            <h3 class="overview-card-title">Credit Cards</h3>
+                            <div class="overview-card-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                        </div>
+                        <div class="overview-card-value">-$3,250.50</div>
+                        <p class="overview-card-subtext">2 credit cards</p>
+                        <div class="overview-card-change negative">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>$450 increase this month</span>
+                        </div>
+                    </div>
+                    
+                    <div class="overview-card investment">
+                        <div class="overview-card-header">
+                            <h3 class="overview-card-title">Investments</h3>
+                            <div class="overview-card-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="overview-card-value">$42,750.80</div>
+                        <p class="overview-card-subtext">2 investment accounts</p>
+                        <div class="overview-card-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>$2,150 increase this month</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accounts Management -->
+                <div class="accounts-management">
+                    <div class="section-header">
+                        <h2>All Accounts</h2>
+                        <div>
+                            <button class="btn btn-outline btn-sm" onclick="showAllAccounts()">
+                                <i class="fas fa-eye"></i> Show All
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tabs -->
+                    <div class="accounts-tabs">
+                        <button class="tab-button active" onclick="switchTab('all')">
+                            All Accounts
+                        </button>
+                        <button class="tab-button" onclick="switchTab('checking')">
+                            Checking
+                        </button>
+                        <button class="tab-button" onclick="switchTab('savings')">
+                            Savings
+                        </button>
+                        <button class="tab-button" onclick="switchTab('credit')">
+                            Credit Cards
+                        </button>
+                        <button class="tab-button" onclick="switchTab('investment')">
+                            Investments
+                        </button>
+                        <button class="tab-button" onclick="switchTab('loan')">
+                            Loans
+                        </button>
+                    </div>
+                    
+                    <!-- Accounts Table -->
+                    <div class="accounts-table-container">
+                        <table class="accounts-table" id="accountsTable">
+                            <thead>
+                                <tr>
+                                    <th>Account Name</th>
+                                    <th>Type</th>
+                                    <th>Institution</th>
+                                    <th>Account Number</th>
+                                    <th>Balance</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="accountsTableBody">
+                                <!-- Accounts will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Recent Transactions -->
+                <div class="recent-transactions">
+                    <div class="section-header">
+                        <h2>Recent Account Activity</h2>
+                        <button class="btn btn-secondary btn-sm" onclick="refreshTransactions()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    
+                    <div class="transactions-list" id="transactionsList">
+                        <!-- Transactions will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <div class="section-header">
+                        <h2>Account Management Tools</h2>
+                    </div>
+                    
+                    <div class="actions-grid">
+                        <a href="#" class="action-button" onclick="transferFunds(event)">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>Transfer Funds</span>
+                        </a>
+                        
+                        <a href="#" class="action-button" onclick="payBill(event)">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <span>Pay Bills</span>
+                        </a>
+                        
+                        <a href="#" class="action-button" onclick="reconcileAccount(event)">
+                            <i class="fas fa-check-double"></i>
+                            <span>Reconcile Account</span>
+                        </a>
+                        
+                        <a href="#" class="action-button" onclick="viewStatements(event)">
+                            <i class="fas fa-file-alt"></i>
+                            <span>View Statements</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>FinanceDash</span>
+                    </div>
+                    <p class="footer-description">
+                        Manage all your financial accounts in one place. Track balances, monitor transactions, and keep your finances organized.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="transactions.html">Transactions</a></li>
+                        <li><a href="budget.html">Budget Planning</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="accounts.html">Accounts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Account Types</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="switchTab('checking')">Checking Accounts</a></li>
+                        <li><a href="#" onclick="switchTab('savings')">Savings Accounts</a></li>
+                        <li><a href="#" onclick="switchTab('credit')">Credit Cards</a></li>
+                        <li><a href="#" onclick="switchTab('investment')">Investment Accounts</a></li>
+                        <li><a href="#" onclick="switchTab('loan')">Loan Accounts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="security.html">Security Center</a></li>
+                        <li><a href="connect.html">Connect Bank Account</a></li>
+                        <li><a href="faq.html">Account FAQ</a></li>
+                        <li><a href="contact.html">Contact Support</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 FinanceDash. All rights reserved. | Version 2.1.0 | Bank-level security for your financial data</p>
+            </div>
+        </footer>
+        
+        <!-- Create Account Modal -->
+        <div class="modal-overlay" id="createAccountModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Add New Account</h3>
+                    <button class="modal-close" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="accountForm">
+                        <div class="form-group">
+                            <label class="form-label">Account Name</label>
+                            <input type="text" class="form-control" id="accountName" placeholder="e.g., Chase Checking" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Account Type</label>
+                            <div class="account-type-cards">
+                                <button type="button" class="account-type-card" onclick="selectAccountType('checking', this)">
+                                    <i class="fas fa-university account-type-icon"></i>
+                                    <span>Checking</span>
+                                </button>
+                                <button type="button" class="account-type-card" onclick="selectAccountType('savings', this)">
+                                    <i class="fas fa-piggy-bank account-type-icon"></i>
+                                    <span>Savings</span>
+                                </button>
+                                <button type="button" class="account-type-card" onclick="selectAccountType('credit', this)">
+                                    <i class="fas fa-credit-card account-type-icon"></i>
+                                    <span>Credit Card</span>
+                                </button>
+                                <button type="button" class="account-type-card" onclick="selectAccountType('investment', this)">
+                                    <i class="fas fa-chart-line account-type-icon"></i>
+                                    <span>Investment</span>
+                                </button>
+                                <button type="button" class="account-type-card" onclick="selectAccountType('loan', this)">
+                                    <i class="fas fa-hand-holding-usd account-type-icon"></i>
+                                    <span>Loan</span>
+                                </button>
+                                <button type="button" class="account-type-card" onclick="selectAccountType('other', this)">
+                                    <i class="fas fa-wallet account-type-icon"></i>
+                                    <span>Other</span>
+                                </button>
+                            </div>
+                            <input type="hidden" id="accountType" value="checking" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Financial Institution</label>
+                            <input type="text" class="form-control" id="institution" placeholder="e.g., Chase Bank" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Account Number</label>
+                                <input type="text" class="form-control" id="accountNumber" placeholder="Last 4 digits">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Routing Number</label>
+                                <input type="text" class="form-control" id="routingNumber" placeholder="For bank accounts">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Current Balance ($)</label>
+                            <input type="number" class="form-control" id="balance" step="0.01" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Credit Limit / Goal ($)</label>
+                            <input type="number" class="form-control" id="creditLimit" step="0.01" placeholder="For credit cards or savings goals">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Interest Rate (%)</label>
+                                <input type="number" class="form-control" id="interestRate" step="0.01" placeholder="Annual rate">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Minimum Payment ($)</label>
+                                <input type="number" class="form-control" id="minimumPayment" step="0.01" placeholder="For credit cards or loans">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-control form-select" id="accountStatus">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="closed">Closed</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control" id="accountNotes" rows="3" placeholder="Any additional notes about this account"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="saveAccount()">Add Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+        });
+
+        // Global variables
+        let accounts = [];
+        let recentTransactions = [];
+        let currentTab = 'all';
+        let selectedAccountType = 'checking';
+
+        // Initialize page
+        function initializePage() {
+            // Load accounts data
+            loadAccounts();
+            
+            // Load transactions data
+            loadTransactions();
+            
+            // Setup navigation
+            setupNavigation();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Update current date in topbar
+            updateCurrentDate();
+            
+            // Check for account alerts
+            checkAccountAlerts();
+            
+            // Render initial view
+            renderAccounts();
+            renderTransactions();
+        }
+
+        // Mock accounts data
+        function loadAccounts() {
+            accounts = [
+                {
+                    id: 1,
+                    name: "Chase Checking",
+                    type: "checking",
+                    institution: "Chase Bank",
+                    accountNumber: "••••4512",
+                    routingNumber: "021000021",
+                    balance: 5420.75,
+                    creditLimit: null,
+                    interestRate: 0.01,
+                    minimumPayment: null,
+                    status: "active",
+                    notes: "Primary checking account",
+                    createdAt: "2021-05-15",
+                    lastUpdated: "2023-10-15",
+                    isFavorite: true
+                },
+                {
+                    id: 2,
+                    name: "Bank of America Savings",
+                    type: "savings",
+                    institution: "Bank of America",
+                    accountNumber: "••••7823",
+                    routingNumber: "026009593",
+                    balance: 18500.25,
+                    creditLimit: null,
+                    interestRate: 0.42,
+                    minimumPayment: null,
+                    status: "active",
+                    notes: "Emergency fund account",
+                    createdAt: "2020-08-10",
+                    lastUpdated: "2023-10-15",
+                    isFavorite: true
+                },
+                {
+                    id: 3,
+                    name: "Chase Sapphire Reserve",
+                    type: "credit",
+                    institution: "Chase Bank",
+                    accountNumber: "••••5588",
+                    routingNumber: null,
+                    balance: -3250.50,
+                    creditLimit: 15000,
+                    interestRate: 19.99,
+                    minimumPayment: 65,
+                    status: "active",
+                    notes: "Travel rewards card",
+                    createdAt: "2022-03-20",
+                    lastUpdated: "2023-10-15",
+                    isFavorite: false
+                },
+                {
+                    id: 4,
+                    name: "Capital One Venture",
+                    type: "credit",
+                    institution: "Capital One",
+                    accountNumber: "••••3321",
+                    routingNumber: null,
+                    balance: -1200.00,
+                    creditLimit: 10000,
+                    interestRate: 22.99,
+                    minimumPayment: 25,
+                    status: "active",
+                    notes: "Everyday purchases",
+                    createdAt: "2021-11-05",
+                    lastUpdated: "2023-10-15",
+                    isFavorite: false
+                },
+                {
+                    id: 5,
+                    name: "High-Yield Savings",
+                    type: "savings",
+                    institution: "Ally Bank",
+                    accountNumber: "••••9090",
+                    routingNumber: "124003116",
+                    balance: 8500.00,
+                    creditLimit: null,
+                    interestRate: 4.25,
+                    minimumPayment: null,
+                    status: "active",
+                    notes: "Online savings account",
+                    createdAt: "2022-07-12",
+                    lastUpdated: "2023-10-15",
+                    isFavorite: true
+                },
+                {
+                    id: 6,
+                    name: "Fidelity Investments",
+                    type: "investment",
+                    institution: "Fidelity",
+                    accountNumber: "••••6677",
+                    routingNumber: null,
+                    balance: 32750.80,
+                    creditLimit: null,
+                    interestRate: null,
+                    minimumPayment: null,
+                    status: "active",
+                    notes: "Retirement portfolio",
+                    createdAt: "2019-01-15",
+                    lastUpdated: "2023-10-15",
+                    isFavorite: true
+                },
+                {
+                    id: 7,
+                    name: "Vanguard Roth IRA",
+                    type: "investment",
+                    institution: "Vanguard",
+                    accountNumber: "••••1122",
+                    routingNumber: null,
+                    balance: 10000.00,
+                    creditLimit: null,
+                    interestRate: null,
+                    minimumPayment: null,
+                    status: "active",
+                    notes: "Retirement account",
+                    createdAt: "2021-04-22",
+                    lastUpdated: "2023-10-15",
+                    isFavorite: false
+                },
+                {
+                    id: 8,
+                    name: "Student Loan",
+                    type: "loan",
+                    institution: "Sallie Mae",
+                    accountNumber: "••••5544",
+                    routingNumber: null,
+                    balance: -18500.00,
+                    creditLimit: null,
+                    interestRate: 5.75,
+                    minimumPayment: 350,
+                    status: "active",
+                    notes: "Federal student loan",
+                    createdAt: "2020-09-30",
+                    lastUpdated: "2023-10-15",
+                    isFavorite: false
+                },
+                {
+                    id: 9,
+                    name: "Wells Fargo Checking",
+                    type: "checking",
+                    institution: "Wells Fargo",
+                    accountNumber: "••••7030",
+                    routingNumber: "121000248",
+                    balance: 7030.00,
+                    creditLimit: null,
+                    interestRate: 0.01,
+                    minimumPayment: null,
+                    status: "inactive",
+                    notes: "Old checking account",
+                    createdAt: "2018-06-15",
+                    lastUpdated: "2023-09-30",
+                    isFavorite: false
+                },
+                {
+                    id: 10,
+                    name: "Car Loan",
+                    type: "loan",
+                    institution: "Toyota Financial",
+                    accountNumber: "••••8899",
+                    routingNumber: null,
+                    balance: -12500.00,
+                    creditLimit: null,
+                    interestRate: 3.99,
+                    minimumPayment: 450,
+                    status: "active",
+                    notes: "Auto loan",
+                    createdAt: "2022-12-01",
+                    lastUpdated: "2023-10-15",
+                    isFavorite: false
+                }
+            ];
+        }
+
+        // Mock transactions data
+        function loadTransactions() {
+            recentTransactions = [
+                {
+                    id: 1,
+                    type: "expense",
+                    title: "Grocery Store",
+                    description: "Chase Checking ••••4512",
+                    amount: -124.50,
+                    date: "2023-10-15",
+                    icon: "fa-shopping-cart"
+                },
+                {
+                    id: 2,
+                    type: "income",
+                    title: "Salary Deposit",
+                    description: "Chase Checking ••••4512",
+                    amount: 4200.00,
+                    date: "2023-10-14",
+                    icon: "fa-money-bill-wave"
+                },
+                {
+                    id: 3,
+                    type: "transfer",
+                    title: "Transfer to Savings",
+                    description: "Chase Checking → High-Yield Savings",
+                    amount: -500.00,
+                    date: "2023-10-13",
+                    icon: "fa-exchange-alt"
+                },
+                {
+                    id: 4,
+                    type: "expense",
+                    title: "Credit Card Payment",
+                    description: "Chase Checking → Chase Sapphire",
+                    amount: -325.00,
+                    date: "2023-10-12",
+                    icon: "fa-credit-card"
+                },
+                {
+                    id: 5,
+                    type: "expense",
+                    title: "Netflix Subscription",
+                    description: "Capital One Venture ••••3321",
+                    amount: -15.99,
+                    date: "2023-10-11",
+                    icon: "fa-film"
+                },
+                {
+                    id: 6,
+                    type: "income",
+                    title: "Interest Earned",
+                    description: "High-Yield Savings ••••9090",
+                    amount: 28.75,
+                    date: "2023-10-10",
+                    icon: "fa-percentage"
+                },
+                {
+                    id: 7,
+                    type: "expense",
+                    title: "Student Loan Payment",
+                    description: "Chase Checking → Sallie Mae",
+                    amount: -350.00,
+                    date: "2023-10-09",
+                    icon: "fa-graduation-cap"
+                },
+                {
+                    id: 8,
+                    type: "income",
+                    title: "Investment Dividend",
+                    description: "Fidelity Investments ••••6677",
+                    amount: 150.00,
+                    date: "2023-10-08",
+                    icon: "fa-chart-line"
+                }
+            ];
+        }
+
+        // Render accounts based on current tab
+        function renderAccounts() {
+            const tableBody = document.getElementById('accountsTableBody');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = '';
+            
+            // Filter accounts based on current tab
+            let filteredAccounts = accounts;
+            
+            if (currentTab !== 'all') {
+                filteredAccounts = accounts.filter(account => account.type === currentTab);
+            }
+            
+            // Sort by favorite first, then by balance (descending)
+            filteredAccounts.sort((a, b) => {
+                if (a.isFavorite && !b.isFavorite) return -1;
+                if (!a.isFavorite && b.isFavorite) return 1;
+                return Math.abs(b.balance) - Math.abs(a.balance);
+            });
+            
+            // Calculate totals for overview cards
+            updateOverviewCards(filteredAccounts);
+            
+            // Render each account row
+            filteredAccounts.forEach(account => {
+                const row = document.createElement('tr');
+                
+                // Format balance with color
+                const balanceClass = account.balance >= 0 ? 'text-success' : 'text-danger';
+                const balanceText = account.balance >= 0 ? 
+                    `$${Math.abs(account.balance).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}` :
+                    `-$${Math.abs(account.balance).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                
+                // Format credit limit if applicable
+                let creditInfo = '';
+                if (account.type === 'credit' && account.creditLimit) {
+                    const utilization = Math.abs(account.balance) / account.creditLimit * 100;
+                    creditInfo = `<div class="text-xs text-gray-500">Limit: $${account.creditLimit.toLocaleString()} (${utilization.toFixed(1)}% used)</div>`;
+                }
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="font-semibold">${account.name} ${account.isFavorite ? '<i class="fas fa-star text-yellow-500"></i>' : ''}</div>
+                        ${creditInfo}
+                    </td>
+                    <td>
+                        <span class="account-badge ${account.type}">
+                            <i class="fas ${getAccountIcon(account.type)}"></i>
+                            ${getAccountTypeLabel(account.type)}
+                        </span>
+                    </td>
+                    <td>${account.institution}</td>
+                    <td>${account.accountNumber || 'N/A'}</td>
+                    <td class="${balanceClass} font-semibold">${balanceText}</td>
+                    <td>
+                        <span class="status-badge ${account.status}">
+                            ${account.status.charAt(0).toUpperCase() + account.status.slice(1)}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="flex gap-1">
+                            <button class="btn-icon btn-sm" onclick="viewAccount(${account.id})" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-icon btn-sm" onclick="editAccount(${account.id})" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-sm" onclick="toggleFavorite(${account.id})" title="${account.isFavorite ? 'Remove from favorites' : 'Add to favorites'}">
+                                <i class="fas ${account.isFavorite ? 'fa-star text-yellow-500' : 'fa-star'}"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Render transactions
+        function renderTransactions() {
+            const transactionsList = document.getElementById('transactionsList');
+            if (!transactionsList) return;
+            
+            transactionsList.innerHTML = '';
+            
+            recentTransactions.forEach(transaction => {
+                const item = document.createElement('div');
+                item.className = 'transaction-item';
+                
+                const amountClass = transaction.type === 'income' ? 'income' : 
+                                   transaction.type === 'expense' ? 'expense' : 'transfer';
+                const amountSign = transaction.amount >= 0 ? '+' : '';
+                
+                item.innerHTML = `
+                    <div class="transaction-icon ${transaction.type}">
+                        <i class="fas ${transaction.icon}"></i>
+                    </div>
+                    <div class="transaction-content">
+                        <div class="transaction-title">${transaction.title}</div>
+                        <div class="transaction-description">${transaction.description}</div>
+                    </div>
+                    <div class="transaction-amount ${amountClass}">
+                        ${amountSign}$${Math.abs(transaction.amount).toFixed(2)}
+                    </div>
+                    <div class="transaction-date">
+                        ${formatDate(transaction.date)}
+                    </div>
+                `;
+                
+                transactionsList.appendChild(item);
+            });
+        }
+
+        // Get account icon based on type
+        function getAccountIcon(type) {
+            switch(type) {
+                case 'checking': return 'fa-university';
+                case 'savings': return 'fa-piggy-bank';
+                case 'credit': return 'fa-credit-card';
+                case 'investment': return 'fa-chart-line';
+                case 'loan': return 'fa-hand-holding-usd';
+                default: return 'fa-wallet';
+            }
+        }
+
+        // Get account type label
+        function getAccountTypeLabel(type) {
+            const labels = {
+                'checking': 'Checking',
+                'savings': 'Savings',
+                'credit': 'Credit Card',
+                'investment': 'Investment',
+                'loan': 'Loan',
+                'other': 'Other'
+            };
+            return labels[type] || type;
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 1) return 'Yesterday';
+            if (diffDays < 7) return `${diffDays} days ago`;
+            
+            return date.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        // Update overview cards
+        function updateOverviewCards(filteredAccounts) {
+            let checkingTotal = 0;
+            let savingsTotal = 0;
+            let creditTotal = 0;
+            let investmentTotal = 0;
+            let loanTotal = 0;
+            
+            accounts.forEach(account => {
+                switch(account.type) {
+                    case 'checking':
+                        checkingTotal += account.balance;
+                        break;
+                    case 'savings':
+                        savingsTotal += account.balance;
+                        break;
+                    case 'credit':
+                        creditTotal += account.balance;
+                        break;
+                    case 'investment':
+                        investmentTotal += account.balance;
+                        break;
+                    case 'loan':
+                        loanTotal += account.balance;
+                        break;
+                }
+            });
+            
+            // In a real app, you would update the DOM elements
+            console.log({
+                checking: checkingTotal,
+                savings: savingsTotal,
+                credit: creditTotal,
+                investment: investmentTotal,
+                loan: loanTotal
+            });
+        }
+
+        // Switch tab
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Update tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                if (button.textContent.includes(getAccountTypeLabel(tab)) || 
+                    (tab === 'all' && button.textContent.includes('All Accounts'))) {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+            
+            // Render accounts for selected tab
+            renderAccounts();
+        }
+
+        // Show all accounts
+        function showAllAccounts() {
+            switchTab('all');
+            showNotification('Showing all accounts', 'info');
+        }
+
+        // Toggle favorite status
+        function toggleFavorite(accountId) {
+            const account = accounts.find(acc => acc.id === accountId);
+            if (account) {
+                account.isFavorite = !account.isFavorite;
+                renderAccounts();
+                
+                showNotification(
+                    account.isFavorite 
+                        ? `Added ${account.name} to favorites` 
+                        : `Removed ${account.name} from favorites`,
+                    'success'
+                );
+            }
+        }
+
+        // View account details
+        function viewAccount(accountId) {
+            const account = accounts.find(acc => acc.id === accountId);
+            if (account) {
+                // In a real app, open a detailed view modal
+                showNotification(`Viewing details for ${account.name}`, 'info');
+            }
+        }
+
+        // Edit account
+        function editAccount(accountId) {
+            const account = accounts.find(acc => acc.id === accountId);
+            if (account) {
+                // In a real app, open edit modal with account data
+                showNotification(`Editing ${account.name}`, 'info');
+            }
+        }
+
+        // Setup navigation
+        function setupNavigation() {
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const sidebar = document.querySelector('.sidebar');
+            
+            if (mobileMenuToggle && sidebar) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                if (window.innerWidth <= 992 && sidebar && sidebar.classList.contains('active')) {
+                    if (!sidebar.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+            
+            // User menu toggle
+            const userMenuContainer = document.getElementById('user-menu-container');
+            const topbarUser = document.querySelector('.topbar-user');
+            
+            if (topbarUser && userMenuContainer) {
+                topbarUser.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                    userMenuContainer.style.display = 
+                        userMenuContainer.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+            
+            // Close user menu when clicking outside
+            document.addEventListener('click', function() {
+                if (userMenuContainer) {
+                    userMenuContainer.style.display = 'none';
+                }
+            });
+            
+            // Close user menu when clicking inside
+            if (userMenuContainer) {
+                userMenuContainer.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                });
+            }
+            
+            // Theme toggle
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Search functionality
+            const searchInput = document.querySelector('.topbar-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    filterAccounts(this.value);
+                });
+                
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performSearch(this.value);
+                    }
+                });
+            }
+            
+            // Window resize handling
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 992) {
+                    const sidebar = document.querySelector('.sidebar');
+                    if (sidebar) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+        }
+
+        // Filter accounts
+        function filterAccounts(searchTerm) {
+            const tableBody = document.getElementById('accountsTableBody');
+            if (!tableBody) return;
+            
+            const rows = tableBody.querySelectorAll('tr');
+            searchTerm = searchTerm.toLowerCase();
+            
+            rows.forEach(row => {
+                const accountName = row.querySelector('.font-semibold').textContent.toLowerCase();
+                const institution = row.cells[2].textContent.toLowerCase();
+                const accountNumber = row.cells[3].textContent.toLowerCase();
+                
+                if (accountName.includes(searchTerm) || 
+                    institution.includes(searchTerm) || 
+                    accountNumber.includes(searchTerm) || 
+                    searchTerm === '') {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // Perform search
+        function performSearch(query) {
+            if (query.trim()) {
+                showNotification(`Searching for: ${query}`, 'info');
+            }
+        }
+
+        // Update current date
+        function updateCurrentDate() {
+            const dateElement = document.querySelector('.topbar-user-info');
+            if (dateElement) {
+                const now = new Date();
+                const options = { 
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                };
+                const dateStr = now.toLocaleDateString('en-US', options);
+                
+                // Find or create date element
+                let dateDisplay = dateElement.querySelector('.current-date');
+                if (!dateDisplay) {
+                    dateDisplay = document.createElement('div');
+                    dateDisplay.className = 'current-date';
+                    dateDisplay.style.fontSize = 'var(--font-size-xs)';
+                    dateDisplay.style.color = 'var(--gray-500)';
+                    dateElement.appendChild(dateDisplay);
+                }
+                dateDisplay.textContent = dateStr;
+            }
+        }
+
+        // Check for account alerts
+        function checkAccountAlerts() {
+            setTimeout(() => {
+                accounts.forEach(account => {
+                    // Check for low balances
+                    if (account.type === 'checking' && account.balance < 1000 && account.status === 'active') {
+                        showNotification(`Low balance alert: ${account.name} has $${account.balance.toFixed(2)}`, 'warning');
+                    }
+                    
+                    // Check for credit card utilization
+                    if (account.type === 'credit' && account.creditLimit) {
+                        const utilization = Math.abs(account.balance) / account.creditLimit * 100;
+                        if (utilization > 80) {
+                            showNotification(`High credit utilization: ${account.name} at ${utilization.toFixed(1)}%`, 'danger');
+                        }
+                    }
+                    
+                    // Check for loan payments due
+                    if ((account.type === 'loan' || account.type === 'credit') && account.minimumPayment) {
+                        const today = new Date();
+                        const dayOfMonth = today.getDate();
+                        
+                        // Simulate payment due on the 15th
+                        if (dayOfMonth === 15) {
+                            showNotification(`Payment due today for ${account.name}: $${account.minimumPayment}`, 'info');
+                        }
+                    }
+                });
+            }, 2000);
+        }
+
+        // Select account type
+        function selectAccountType(type, element) {
+            selectedAccountType = type;
+            document.getElementById('accountType').value = type;
+            
+            // Update selected state
+            const typeCards = document.querySelectorAll('.account-type-card');
+            typeCards.forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // Create account modal
+        function createAccount() {
+            const modal = document.getElementById('createAccountModal');
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+                // Set default selection
+                const defaultCard = document.querySelector('.account-type-card');
+                if (defaultCard) {
+                    defaultCard.classList.add('selected');
+                }
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('createAccountModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                // Reset form
+                document.getElementById('accountForm').reset();
+                
+                // Reset account type selection
+                selectedAccountType = 'checking';
+                document.getElementById('accountType').value = 'checking';
+                const typeCards = document.querySelectorAll('.account-type-card');
+                typeCards.forEach((card, index) => {
+                    if (index === 0) {
+                        card.classList.add('selected');
+                    } else {
+                        card.classList.remove('selected');
+                    }
+                });
+            }
+        }
+
+        // Save account
+        function saveAccount() {
+            const name = document.getElementById('accountName').value;
+            const type = document.getElementById('accountType').value;
+            const institution = document.getElementById('institution').value;
+            const accountNumber = document.getElementById('accountNumber').value;
+            const routingNumber = document.getElementById('routingNumber').value;
+            const balance = parseFloat(document.getElementById('balance').value);
+            const creditLimit = document.getElementById('creditLimit').value ? parseFloat(document.getElementById('creditLimit').value) : null;
+            const interestRate = document.getElementById('interestRate').value ? parseFloat(document.getElementById('interestRate').value) : null;
+            const minimumPayment = document.getElementById('minimumPayment').value ? parseFloat(document.getElementById('minimumPayment').value) : null;
+            const status = document.getElementById('accountStatus').value;
+            const notes = document.getElementById('accountNotes').value;
+            
+            if (!name || !type || !institution || isNaN(balance)) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Create new account
+            const newAccount = {
+                id: accounts.length + 1,
+                name: name,
+                type: type,
+                institution: institution,
+                accountNumber: accountNumber ? `••••${accountNumber.slice(-4)}` : null,
+                routingNumber: routingNumber || null,
+                balance: type === 'credit' || type === 'loan' ? -Math.abs(balance) : Math.abs(balance),
+                creditLimit: creditLimit,
+                interestRate: interestRate,
+                minimumPayment: minimumPayment,
+                status: status,
+                notes: notes || 'No notes provided',
+                createdAt: new Date().toISOString().split('T')[0],
+                lastUpdated: new Date().toISOString().split('T')[0],
+                isFavorite: false
+            };
+            
+            // Add to accounts array
+            accounts.unshift(newAccount);
+            
+            // Add sample transaction
+            recentTransactions.unshift({
+                id: recentTransactions.length + 1,
+                type: type === 'credit' || type === 'loan' ? 'expense' : 'income',
+                title: `Account Created: ${name}`,
+                description: `${institution} • Initial balance`,
+                amount: newAccount.balance,
+                date: new Date().toISOString().split('T')[0],
+                icon: getAccountIcon(type)
+            });
+            
+            // Update UI
+            renderAccounts();
+            renderTransactions();
+            
+            // Close modal
+            closeModal();
+            
+            // Show success message
+            showNotification(`Account "${name}" added successfully!`, 'success');
+            
+            // Switch to appropriate tab
+            switchTab(type);
+        }
+
+        // Export accounts
+        function exportAccounts() {
+            showNotification('Exporting accounts data...', 'info');
+            setTimeout(() => {
+                showNotification('Accounts exported successfully!', 'success');
+            }, 1500);
+        }
+
+        // Refresh transactions
+        function refreshTransactions() {
+            showNotification('Refreshing transactions...', 'info');
+            // In a real app, you would fetch new transaction data
+            setTimeout(() => {
+                showNotification('Transactions refreshed!', 'success');
+            }, 1000);
+        }
+
+        // Quick action functions
+        function transferFunds(e) {
+            e.preventDefault();
+            showNotification('Opening fund transfer...', 'info');
+        }
+
+        function payBill(e) {
+            e.preventDefault();
+            showNotification('Opening bill payment...', 'info');
+        }
+
+        function reconcileAccount(e) {
+            e.preventDefault();
+            showNotification('Opening account reconciliation...', 'info');
+        }
+
+        function viewStatements(e) {
+            e.preventDefault();
+            showNotification('Opening statements...', 'info');
+        }
+
+        // Toggle user menu
+        function toggleUserMenu() {
+            const userMenuContainer = document.getElementById('user-menu-container');
+            if (userMenuContainer) {
+                userMenuContainer.style.display = 
+                    userMenuContainer.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        // Toggle notifications
+        function toggleNotifications() {
+            showNotification('Notifications feature coming soon!', 'info');
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showNotification('Logging out...', 'info');
+                setTimeout(() => {
+                    showNotification('Logged out successfully!', 'success');
+                    // In a real app, redirect to login page
+                    // window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            if (!container) return;
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-icon">
+                    <i class="fas ${
+                        type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        type === 'warning' ? 'fa-exclamation-triangle' : 
+                        'fa-info-circle'
+                    }"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">${type.charAt(0).toUpperCase() + type.slice(1)}</div>
+                    <div class="notification-message">${message}</div>
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('createAccountModal');
+            if (modal && modal.classList.contains('active')) {
+                if (!modal.querySelector('.modal').contains(event.target) && 
+                    !document.querySelector('[onclick="createAccount()"]').contains(event.target)) {
+                    closeModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

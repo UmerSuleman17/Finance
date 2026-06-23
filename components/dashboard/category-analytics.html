@@ -1,0 +1,134 @@
+<!-- Category Analytics Component -->
+<div class="category-analytics">
+    <div class="section-header">
+        <h2 class="section-title">Category Analytics</h2>
+        <div class="section-actions">
+            <button class="btn btn-secondary btn-sm" id="exportAnalytics">
+                <i class="fas fa-download"></i> Export
+            </button>
+        </div>
+    </div>
+    
+    <div class="analytics-grid">
+        <div class="analytics-sidebar">
+            <div class="category-list">
+                <h3>Categories</h3>
+                <div class="category-filters">
+                    <button class="category-filter active" data-category="all">All Categories</button>
+                    <button class="category-filter" data-category="housing">Housing</button>
+                    <button class="category-filter" data-category="food">Food & Dining</button>
+                    <button class="category-filter" data-category="transport">Transportation</button>
+                    <button class="category-filter" data-category="entertainment">Entertainment</button>
+                    <button class="category-filter" data-category="shopping">Shopping</button>
+                    <button class="category-filter" data-category="health">Healthcare</button>
+                    <button class="category-filter" data-category="other">Other</button>
+                </div>
+            </div>
+            
+            <div class="category-stats">
+                <h3>Category Statistics</h3>
+                <div class="stats-list">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Categories</span>
+                        <span class="stat-value">12</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Active Categories</span>
+                        <span class="stat-value">8</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Highest Spending</span>
+                        <span class="stat-value">Housing</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Lowest Spending</span>
+                        <span class="stat-value">Healthcare</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="analytics-main">
+            <div class="category-detail">
+                <div class="category-header">
+                    <div class="category-info">
+                        <div class="category-icon-large">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div>
+                            <h2>Housing</h2>
+                            <p class="text-light">Rent, Mortgage, Utilities</p>
+                        </div>
+                    </div>
+                    <div class="category-amounts">
+                        <div class="amount-group">
+                            <span class="amount-label">This Month</span>
+                            <span class="amount-value">$1,200.00</span>
+                        </div>
+                        <div class="amount-group">
+                            <span class="amount-label">Average</span>
+                            <span class="amount-value">$1,150.00</span>
+                        </div>
+                        <div class="amount-group">
+                            <span class="amount-label">Budget</span>
+                            <span class="amount-value">$1,500.00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="category-charts">
+                    <div class="chart-container">
+                        <h4>Monthly Trend</h4>
+                        <canvas id="categoryTrendChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h4>Year-over-Year</h4>
+                        <canvas id="categoryYearChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="category-transactions">
+                    <h4>Recent Transactions</h4>
+                    <div class="transactions-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Oct 15</td>
+                                    <td>Monthly Rent</td>
+                                    <td class="negative">-$950.00</td>
+                                    <td><span class="badge badge-success">Paid</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 12</td>
+                                    <td>Electricity Bill</td>
+                                    <td class="negative">-$120.50</td>
+                                    <td><span class="badge badge-success">Paid</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 10</td>
+                                    <td>Internet Bill</td>
+                                    <td class="negative">-$89.99</td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 5</td>
+                                    <td>Water Bill</td>
+                                    <td class="negative">-$45.75</td>
+                                    <td><span class="badge badge-success">Paid</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

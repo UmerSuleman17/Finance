@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard - Overview</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style/ss.css">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div id="sidebar-container">
+            <aside class="sidebar" id="mainSidebar">
+                <div class="sidebar-header">
+                    <a href="index.html" class="sidebar-logo">
+                        <div class="sidebar-logo-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span class="sidebar-logo-text">FinancePro</span>
+                    </a>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-menu-item">
+                            <a href="index.html" class="sidebar-menu-link active">
+                                <i class="fas fa-home sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="transaction.html" class="sidebar-menu-link">
+                                <i class="fas fa-exchange-alt sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Transactions</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="budget.html" class="sidebar-menu-link">
+                                <i class="fas fa-wallet sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Budget</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="reports.html" class="sidebar-menu-link">
+                                <i class="fas fa-chart-bar sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Reports</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="categories.html" class="sidebar-menu-link">
+                                <i class="fas fa-tags sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Categories</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="goals.html" class="sidebar-menu-link">
+                                <i class="fas fa-bullseye sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Goals</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a href="settings.html" class="sidebar-menu-link">
+                                <i class="fas fa-cog sidebar-menu-icon"></i>
+                                <span class="sidebar-menu-text">Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                
+                <div class="sidebar-footer">
+                    <div class="sidebar-user">
+                        <div class="sidebar-user-avatar">JS</div>
+                        <div class="sidebar-user-info">
+                            <div class="sidebar-user-name">John Smith</div>
+                            <div class="sidebar-user-role">Premium User</div>
+                        </div>
+                        <button class="sidebar-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+        
+        <!-- Main Content Wrapper -->
+        <div class="main-content-wrapper">
+            <!-- Topbar -->
+            <div id="topbar-container">
+                <nav class="topbar">
+                    <div class="topbar-left">
+                        <button class="mobile-menu-toggle" onclick="toggleSidebar()">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        
+                        <div class="topbar-search">
+                            <i class="fas fa-search topbar-search-icon"></i>
+                            <input type="text" class="topbar-search-input" placeholder="Search transactions, reports...">
+                        </div>
+                    </div>
+                    
+                    <div class="topbar-right">
+                        <button class="topbar-icon-button" onclick="showNotifications()">
+                            <i class="fas fa-bell"></i>
+                            <span class="topbar-icon-badge">3</span>
+                        </button>
+                        
+                        <button class="topbar-icon-button" onclick="toggleTheme()">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        
+                        <div class="topbar-user" onclick="toggleUserMenu()">
+                            <div class="topbar-user-avatar">JS</div>
+                            <div class="topbar-user-info">
+                                <div class="topbar-user-name">John Smith</div>
+                                <div class="topbar-user-role">Premium User</div>
+                            </div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+            
+            <!-- Main Content -->
+            <main class="content-area page-load">
+                <div class="container">
+                    <!-- Stats Cards -->
+                    <div id="stats-container">
+                        <div class="stats-card">
+                            <div class="stats-card-header">
+                                <div class="stats-card-title">Total Balance</div>
+                                <div class="stats-card-icon">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                            </div>
+                            <div class="stats-card-value">$12,548.90</div>
+                            <div class="stats-card-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+5.2% from last month</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-card income">
+                            <div class="stats-card-header">
+                                <div class="stats-card-title">Total Income</div>
+                                <div class="stats-card-icon">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                            </div>
+                            <div class="stats-card-value">$8,420.00</div>
+                            <div class="stats-card-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+12.5% from last month</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-card expense">
+                            <div class="stats-card-header">
+                                <div class="stats-card-title">Total Expenses</div>
+                                <div class="stats-card-icon">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                            </div>
+                            <div class="stats-card-value">$3,128.90</div>
+                            <div class="stats-card-change negative">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>-2.3% from last month</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-card balance">
+                            <div class="stats-card-header">
+                                <div class="stats-card-title">Monthly Savings</div>
+                                <div class="stats-card-icon">
+                                    <i class="fas fa-piggy-bank"></i>
+                                </div>
+                            </div>
+                            <div class="stats-card-value">$1,240.50</div>
+                            <div class="stats-card-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+8.7% from last month</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts Row -->
+                    <div class="charts-row">
+                        <div class="chart-section">
+                            <div class="section-header">
+                                <h2>Expense Breakdown</h2>
+                                <button class="btn-icon btn-sm" onclick="chartManager.exportChart('expenseChart', 'expense-breakdown')">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="expenseChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-section">
+                            <div class="section-header">
+                                <h2>Monthly Trends</h2>
+                                <button class="btn-icon btn-sm" onclick="chartManager.exportChart('incomeExpenseChart', 'monthly-trends')">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="incomeExpenseChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Transactions -->
+                    <div class="recent-transactions">
+                        <div class="section-header">
+                            <h2>Recent Transactions</h2>
+                            <a href="transactions.html" class="btn-text">
+                                View All <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="table-container">
+                            <table class="table" id="recentTransactionsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Oct 15, 2023</td>
+                                        <td>Salary Deposit</td>
+                                        <td>
+                                            <span class="badge" style="background-color: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                                <i class="fas fa-money-check-alt"></i>
+                                                Income
+                                            </span>
+                                        </td>
+                                        <td class="text-success">+$4,200.00</td>
+                                        <td>
+                                            <span class="badge badge-success">
+                                                Completed
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Oct 14, 2023</td>
+                                        <td>Grocery Store</td>
+                                        <td>
+                                            <span class="badge" style="background-color: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                                <i class="fas fa-utensils"></i>
+                                                Food
+                                            </span>
+                                        </td>
+                                        <td class="text-danger">-$124.50</td>
+                                        <td>
+                                            <span class="badge badge-success">
+                                                Completed
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Oct 13, 2023</td>
+                                        <td>Netflix Subscription</td>
+                                        <td>
+                                            <span class="badge" style="background-color: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                                                <i class="fas fa-film"></i>
+                                                Entertainment
+                                            </span>
+                                        </td>
+                                        <td class="text-danger">-$15.99</td>
+                                        <td>
+                                            <span class="badge badge-success">
+                                                Completed
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Oct 12, 2023</td>
+                                        <td>Gas Station</td>
+                                        <td>
+                                            <span class="badge" style="background-color: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                                                <i class="fas fa-car"></i>
+                                                Transport
+                                            </span>
+                                        </td>
+                                        <td class="text-danger">-$65.25</td>
+                                        <td>
+                                            <span class="badge badge-success">
+                                                Completed
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Oct 11, 2023</td>
+                                        <td>Freelance Payment</td>
+                                        <td>
+                                            <span class="badge" style="background-color: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                                <i class="fas fa-money-check-alt"></i>
+                                                Income
+                                            </span>
+                                        </td>
+                                        <td class="text-success">+$850.00</td>
+                                        <td>
+                                            <span class="badge badge-warning">
+                                                Pending
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h2>Quick Actions</h2>
+                        <div class="actions-grid">
+                            <button class="action-card" onclick="showQuickAddModal()">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Add Transaction</span>
+                            </button>
+                            <button class="action-card" onclick="window.location.href='import.html'">
+                                <i class="fas fa-file-import"></i>
+                                <span>Import CSV</span>
+                            </button>
+                            <button class="action-card" onclick="window.location.href='reports.html'">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>View Reports</span>
+                            </button>
+                            <button class="action-card" onclick="window.location.href='budget.html'">
+                                <i class="fas fa-coins"></i>
+                                <span>Edit Budget</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>FinancePro</span>
+                    </div>
+                    <p class="footer-description">
+                        A comprehensive personal finance management tool to help you track expenses, manage budgets, and achieve financial goals.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul class="footer-links">
+                        <li><a href="transactions.html">Transaction Tracking</a></li>
+                        <li><a href="budget.html">Budget Management</a></li>
+                        <li><a href="reports.html">Financial Reports</a></li>
+                        <li><a href="goals.html">Savings Goals</a></li>
+                        <li><a href="categories.html">Category Management</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="tutorials.html">Tutorials</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="support.html">Contact Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="container">
+                    <p>&copy; 2023 FinancePro. All rights reserved.</p>
+                    <p>Data is synced securely and updated in real-time.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- User Menu -->
+    <div id="user-menu-container">
+        <div class="user-menu">
+            <div class="user-menu-header">
+                <h4>Account Menu</h4>
+            </div>
+            <div class="user-menu-items">
+                <a href="profile.html" class="user-menu-item">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="account.html" class="user-menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Account Settings</span>
+                </a>
+                <a href="subscription.html" class="user-menu-item">
+                    <i class="fas fa-crown"></i>
+                    <span>Subscription</span>
+                </a>
+                
+                <div class="user-menu-divider"></div>
+                
+                <a href="help.html" class="user-menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Support</span>
+                </a>
+                <a href="feedback.html" class="user-menu-item">
+                    <i class="fas fa-comment-alt"></i>
+                    <span>Send Feedback</span>
+                </a>
+                
+                <div class="user-menu-divider"></div>
+                
+                <button class="user-menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <script>
+        // Mock data for charts
+        const mockData = {
+            expenseCategories: ['Housing', 'Food', 'Transport', 'Entertainment', 'Shopping', 'Health', 'Other'],
+            expenseData: [1200, 450, 300, 200, 350, 150, 100],
+            expenseColors: ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#6b7280'],
+            
+            monthlyLabels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+            incomeData: [4200, 4500, 4800, 5200, 5500, 5800, 6200, 6500, 6800, 7200],
+            expenseDataMonthly: [3200, 3400, 3100, 3500, 3800, 3600, 3900, 4100, 4000, 4200]
+        };
+
+        // Chart Manager
+        const chartManager = {
+            initCharts: function() {
+                this.initExpenseChart();
+                this.initIncomeExpenseChart();
+            },
+            
+            initExpenseChart: function() {
+                const ctx = document.getElementById('expenseChart');
+                if (!ctx) return;
+                
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: mockData.expenseCategories,
+                        datasets: [{
+                            data: mockData.expenseData,
+                            backgroundColor: mockData.expenseColors,
+                            borderWidth: 2,
+                            borderColor: '#fff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    padding: 20,
+                                    usePointStyle: true,
+                                    pointStyle: 'circle'
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const label = context.label || '';
+                                        const value = context.raw || 0;
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const percentage = Math.round((value / total) * 100);
+                                        return `${label}: $${value} (${percentage}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            },
+            
+            initIncomeExpenseChart: function() {
+                const ctx = document.getElementById('incomeExpenseChart');
+                if (!ctx) return;
+                
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: mockData.monthlyLabels,
+                        datasets: [
+                            {
+                                label: 'Income',
+                                data: mockData.incomeData,
+                                borderColor: '#10b981',
+                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                borderWidth: 3,
+                                fill: true,
+                                tension: 0.4
+                            },
+                            {
+                                label: 'Expenses',
+                                data: mockData.expenseDataMonthly,
+                                borderColor: '#ef4444',
+                                backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                                borderWidth: 3,
+                                fill: true,
+                                tension: 0.4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                grid: {
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    callback: function(value) {
+                                        return '$' + value;
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+            },
+            
+            exportChart: function(chartId, filename) {
+                const chartCanvas = document.getElementById(chartId);
+                if (chartCanvas) {
+                    const link = document.createElement('a');
+                    link.download = `${filename}.png`;
+                    link.href = chartCanvas.toDataURL('image/png');
+                    link.click();
+                }
+            }
+        };
+
+        // Helper functions for categories
+        function getCategoryColor(category) {
+            const colors = {
+                'housing': '#4f46e5',
+                'food': '#10b981',
+                'transport': '#f59e0b',
+                'entertainment': '#ef4444',
+                'shopping': '#8b5cf6',
+                'health': '#06b6d4',
+                'income': '#10b981',
+                'other': '#6b7280'
+            };
+            return colors[category] || '#6b7280';
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                'housing': 'fas fa-home',
+                'food': 'fas fa-utensils',
+                'transport': 'fas fa-car',
+                'entertainment': 'fas fa-film',
+                'shopping': 'fas fa-shopping-bag',
+                'health': 'fas fa-heartbeat',
+                'income': 'fas fa-money-check-alt',
+                'other': 'fas fa-ellipsis-h'
+            };
+            return icons[category] || 'fas fa-ellipsis-h';
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info', duration = 5000) {
+            const container = document.getElementById('notificationContainer');
+            if (!container) return;
+            
+            const icons = {
+                success: 'fas fa-check-circle',
+                error: 'fas fa-exclamation-circle',
+                warning: 'fas fa-exclamation-triangle',
+                info: 'fas fa-info-circle'
+            };
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-icon">
+                    <i class="${icons[type]}"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">${type.charAt(0).toUpperCase() + type.slice(1)}</div>
+                    <div class="notification-message">${message}</div>
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Remove notification after duration
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, duration);
+        }
+
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('mainSidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Toggle user menu
+        function toggleUserMenu() {
+            const userMenu = document.getElementById('user-menu-container');
+            const isVisible = userMenu.style.display === 'block';
+            
+            userMenu.style.display = isVisible ? 'none' : 'block';
+            
+            // Close menu when clicking outside
+            if (!isVisible) {
+                setTimeout(() => {
+                    document.addEventListener('click', closeUserMenuOnClickOutside);
+                }, 10);
+            }
+        }
+
+        function closeUserMenuOnClickOutside(event) {
+            const userMenu = document.getElementById('user-menu-container');
+            const userButton = document.querySelector('.topbar-user');
+            
+            if (!userMenu.contains(event.target) && !userButton.contains(event.target)) {
+                userMenu.style.display = 'none';
+                document.removeEventListener('click', closeUserMenuOnClickOutside);
+            }
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-theme');
+            
+            const themeIcon = document.querySelector('.topbar-icon-button .fa-moon');
+            if (themeIcon) {
+                if (body.classList.contains('dark-theme')) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                }
+            }
+            
+            // Save theme preference
+            localStorage.setItem('theme', body.classList.contains('dark-theme') ? 'dark' : 'light');
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                const themeIcon = document.querySelector('.topbar-icon-button .fa-moon');
+                if (themeIcon) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                }
+            }
+        }
+
+        // Show notifications (mock function)
+        function showNotifications() {
+            showNotification('You have 3 new notifications', 'info');
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showNotification('Logging out...', 'info');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+
+        // Quick add modal
+        function showQuickAddModal() {
+            showNotification('Add transaction feature would open here.', 'info');
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            chartManager.initCharts();
+            
+            // Set active menu item based on current page
+            const currentPage = window.location.pathname.split('/').pop();
+            const menuLinks = document.querySelectorAll('.sidebar-menu-link');
+            
+            menuLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                const sidebar = document.getElementById('mainSidebar');
+                const toggleButton = document.querySelector('.mobile-menu-toggle');
+                
+                if (window.innerWidth <= 992 && 
+                    sidebar.classList.contains('active') && 
+                    !sidebar.contains(event.target) && 
+                    !toggleButton.contains(event.target)) {
+                    sidebar.classList.remove('active');
+                }
+            });
+            
+            // Initialize search functionality
+            const searchInput = document.querySelector('.topbar-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const query = this.value.trim();
+                        if (query) {
+                            showNotification(`Searching for: ${query}`, 'info');
+                            // In a real app, you would redirect to search results
+                            // window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+                        }
+                    }
+                });
+            }
+            
+            // Show welcome notification
+            setTimeout(() => {
+                showNotification('Welcome back! Your dashboard is ready.', 'success');
+            }, 1000);
+        });
+
+        // Close sidebar on mobile when resizing to desktop
+        window.addEventListener('resize', function() {
+            const sidebar = document.getElementById('mainSidebar');
+            if (window.innerWidth > 992 && sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

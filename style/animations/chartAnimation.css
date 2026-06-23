@@ -1,0 +1,208 @@
+/* Chart Loading Animation */
+.chart-loading {
+    opacity: 0;
+    animation: chartFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes chartFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Data Point Animation */
+@keyframes dataPointPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.data-point {
+    animation: dataPointPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Bar Chart Animation */
+@keyframes barRise {
+    from {
+        transform: scaleY(0);
+        transform-origin: bottom;
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+.bar-animate {
+    animation: barRise 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Line Chart Animation */
+@keyframes lineDraw {
+    from {
+        stroke-dashoffset: 1000;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.line-animate {
+    stroke-dasharray: 1000;
+    animation: lineDraw 1.5s ease-in-out forwards;
+}
+
+/* Pie Chart Animation */
+@keyframes pieSlice {
+    from {
+        transform: rotate(-90deg) scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: rotate(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.pie-slice {
+    transform-origin: center;
+    animation: pieSlice 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Chart Tooltip Animation */
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chart-tooltip {
+    animation: tooltipFadeIn 0.2s ease-out;
+}
+
+/* Legend Item Animation */
+@keyframes legendItemFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.legend-item {
+    animation: legendItemFadeIn 0.3s ease-out forwards;
+    opacity: 0;
+}
+
+.legend-item:nth-child(1) { animation-delay: 0.1s; }
+.legend-item:nth-child(2) { animation-delay: 0.2s; }
+.legend-item:nth-child(3) { animation-delay: 0.3s; }
+.legend-item:nth-child(4) { animation-delay: 0.4s; }
+.legend-item:nth-child(5) { animation-delay: 0.5s; }
+.legend-item:nth-child(6) { animation-delay: 0.6s; }
+
+/* Chart Grid Lines Animation */
+@keyframes gridLineDraw {
+    from {
+        stroke-dashoffset: 100;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.grid-line {
+    stroke-dasharray: 100;
+    animation: gridLineDraw 1s ease-out forwards;
+}
+
+/* Chart Update Animation */
+@keyframes chartUpdate {
+    0% {
+        filter: brightness(1.1);
+    }
+    100% {
+        filter: brightness(1);
+    }
+}
+
+.chart-update {
+    animation: chartUpdate 0.5s ease-out;
+}
+
+/* Loading Spinner for Charts */
+.chart-loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--color-gray-200);
+    border-top-color: var(--color-primary-500);
+    border-radius: 50%;
+    animation: chartSpinner 1s linear infinite;
+}
+
+@keyframes chartSpinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Data Series Highlight */
+@keyframes seriesHighlight {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.highlight-series {
+    animation: seriesHighlight 0.3s ease-out;
+}
+
+/* Chart Axis Animation */
+@keyframes axisDraw {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.axis-x {
+    animation: axisDraw 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+}
+
+.axis-y {
+    animation: axisDraw 0.8s ease-out 0.4s forwards;
+    opacity: 0;
+}
+
+/* Responsive Chart Resize Animation */
+.chart-resize {
+    transition: width 0.3s ease, height 0.3s ease;
+}
